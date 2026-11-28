@@ -1,0 +1,1274 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>ANCRAGE · Prototype de test</title>
+<meta name="description" content="Prototype de test d'ANCRAGE : rencontres sérieuses pour les personnes immigrantes. Profils et messages fictifs.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F3F5F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C181C" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ANCRAGE">
+<meta property="og:title" content="ANCRAGE · Prototype de test">
+<meta property="og:description" content="Testez le prototype (5 à 10 minutes) puis donnez votre avis. Profils et messages fictifs.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* =====================================================================
+   ANCRAGE — prototype v1
+   Identité : bleu-vert profond (l'ancre), safran (la chaleur), corail (le lien).
+   Motifs géométriques inspirés de tissus du monde entier pour les avatars.
+   Disposition : une "app téléphone" centrée, qui prend tout l'écran sur mobile.
+   ===================================================================== */
+:root{
+  --bg:#F3F5F3; --surface:#FFFFFF; --surface2:#E8EEEC; --ink:#10272E; --muted:#5A6D72; --line:#D9E2E0;
+  --primary:#0B5D63; --primary-ink:#FFFFFF; --primary-soft:#D6ECEC;
+  --accent:#F2A33A; --accent-ink:#3A2500; --accent-soft:#FCEBCF;
+  --heart:#DF4B57; --heart-soft:#FADCDF;
+  --good:#1B8A57; --warn:#B96E08; --bad:#C0392F; --warn-soft:#FBE9CC; --bad-soft:#F8DAD7;
+  --hero1:#0A4A50; --hero2:#0E2430; --hero-ink:#F4FAF9;
+  --stage:#DCE3E1; --shadow:0 10px 30px rgba(16,39,46,.12);
+  --f-display:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --f-body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0C181C; --surface:#13242A; --surface2:#1B3037; --ink:#EAF2F1; --muted:#98ADB1; --line:#274149;
+  --primary:#4CC0C6; --primary-ink:#04262A; --primary-soft:#14393D;
+  --accent:#F5B04F; --accent-ink:#2E1D00; --accent-soft:#3A2C12;
+  --heart:#FF7078; --heart-soft:#42222A;
+  --good:#4CCB92; --warn:#F0B35A; --bad:#FF8A80; --warn-soft:#3A2C12; --bad-soft:#40201F;
+  --stage:#050D10; --shadow:0 10px 30px rgba(0,0,0,.5); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0C181C; --surface:#13242A; --surface2:#1B3037; --ink:#EAF2F1; --muted:#98ADB1; --line:#274149;
+  --primary:#4CC0C6; --primary-ink:#04262A; --primary-soft:#14393D;
+  --accent:#F5B04F; --accent-ink:#2E1D00; --accent-soft:#3A2C12;
+  --heart:#FF7078; --heart-soft:#42222A;
+  --good:#4CCB92; --warn:#F0B35A; --bad:#FF8A80; --warn-soft:#3A2C12; --bad-soft:#40201F;
+  --stage:#050D10; --shadow:0 10px 30px rgba(0,0,0,.5); color-scheme:dark}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{position:fixed;inset:0;width:100%}
+button,a{touch-action:manipulation}
+a.btn,a.lrow{text-decoration:none}
+a.lrow{color:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+h1,h2,h3,h4{font-family:var(--f-display);margin:0;line-height:1.15;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+#stage{height:100%;box-sizing:border-box;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);background:var(--bg);display:flex;justify-content:center;align-items:center}
+@supports (height:100dvh){#stage{height:100dvh}}
+#phone{position:relative;width:100%;height:100%;max-width:430px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
+#view{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+@media (min-width:600px){
+  #stage{background:var(--stage);padding:16px}
+  #phone{height:min(100%,880px);border-radius:38px;box-shadow:var(--shadow);border:1px solid var(--line)}
+}
+.app,.page{flex:1;min-height:0;display:flex;flex-direction:column}
+.scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:4px 16px 28px;scroll-behavior:smooth}
+.top{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;min-height:58px}
+.top h1{font-size:23px;font-weight:800;letter-spacing:-.01em;flex:1}
+.top .ttl{flex:1;font-family:var(--f-display);font-weight:700;font-size:17px;text-align:center}
+.iconbtn{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);position:relative;flex:none}
+.iconbtn:active{transform:scale(.96)}
+.iconbtn .dot{position:absolute;top:6px;right:6px;min-width:17px;height:17px;border-radius:9px;background:var(--heart);color:#fff;font-size:10.5px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+.ic{display:block;flex:none}
+.brand{display:flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:800;letter-spacing:.14em;font-size:15px;color:var(--primary)}
+
+/* boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:16px;font-weight:700;font-size:15px;background:var(--primary);color:var(--primary-ink);transition:transform .12s}
+.btn:active{transform:scale(.98)}
+.btn.block{width:100%}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.btn.soft{background:var(--primary-soft);color:var(--primary)}
+.btn.accent{background:var(--accent);color:var(--accent-ink)}
+.btn.heart{background:var(--heart);color:#fff}
+.btn.danger{background:var(--bad-soft);color:var(--bad)}
+.btn.sm{min-height:38px;padding:0 14px;font-size:13.5px;border-radius:12px}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.row{display:flex;gap:10px;align-items:center}
+.row.wrap{flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.stack{display:flex;flex-direction:column;gap:12px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.xs{font-size:12px}
+.eyebrow{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px}
+.sep{height:1px;background:var(--line);margin:4px 0}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:13.5px;font-weight:500}
+button.chip:active{transform:scale(.97)}
+.chip.on{background:var(--primary);color:var(--primary-ink);border-color:var(--primary)}
+.chip.tag{padding:4px 10px;font-size:12px;background:var(--primary-soft);color:var(--primary);border-color:transparent;font-weight:600}
+.chip.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.chip.good{background:var(--primary-soft);color:var(--good);border-color:transparent}
+.seg{display:flex;background:var(--surface2);border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;min-height:38px;border-radius:11px;font-weight:600;font-size:13.5px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.cnt{background:var(--heart);color:#fff;border-radius:9px;font-size:11px;min-width:18px;height:18px;display:inline-grid;place-items:center;padding:0 5px}
+
+/* formulaires */
+label.f{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:13.5px}
+.in{width:100%;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);padding:10px 14px;font-weight:400;font-size:16px}
+textarea.in{min-height:92px;resize:vertical}
+.in:focus{border-color:var(--primary);outline:none}
+input[type=range]{width:100%;accent-color:var(--primary)}
+.hint{font-size:12.5px;color:var(--muted);font-weight:400}
+.sw{display:flex;align-items:center;gap:12px;padding:12px 0;text-align:left;width:100%}
+.sw .t{flex:1;min-width:0}
+.sw .t b{display:block;font-weight:600;font-size:14.5px}
+.sw .t span{font-size:12.5px;color:var(--muted)}
+.tg{width:48px;height:28px;border-radius:14px;background:var(--line);position:relative;flex:none;transition:background .15s}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
+.tg.on{background:var(--primary)}
+.tg.on::after{transform:translateX(20px)}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;border-radius:16px;background:var(--surface);border:1.5px solid var(--line);font-weight:500}
+.opt .rd{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center}
+.opt.on{border-color:var(--primary);background:var(--primary-soft)}
+.opt.on .rd{border-color:var(--primary);background:var(--primary);color:var(--primary-ink)}
+.prog{height:6px;background:var(--surface2);border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:3px}
+
+/* avatars */
+.av{display:block;width:100%;height:100%;object-fit:cover}
+.avs{width:46px;height:46px;border-radius:50%;overflow:hidden;flex:none;position:relative;background:var(--surface2)}
+.avs.l{width:64px;height:64px}
+.avs.xl{width:96px;height:96px}
+.avpick{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.avpick button{aspect-ratio:1;border-radius:50%;overflow:hidden;border:3px solid transparent}
+.avpick button.on{border-color:var(--accent)}
+
+/* écran d'accueil */
+.hero{flex:1;min-height:0;overflow-y:auto;background:radial-gradient(120% 80% at 80% 0%,var(--hero1),var(--hero2) 70%);color:var(--hero-ink);padding:34px 24px 28px;display:flex;flex-direction:column;gap:22px}
+.hero .brand{color:var(--hero-ink);font-size:16px}
+.hero h1{font-size:40px;font-weight:800;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{font-size:16.5px;opacity:.88;max-width:34ch}
+.facepile{display:flex}
+.facepile .avs{width:54px;height:54px;border:3px solid var(--hero2);margin-left:-12px}
+.facepile .avs:first-child{margin-left:0}
+.pr4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pr4 div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px;font-size:13px}
+.pr4 b{display:block;font-family:var(--f-display);font-size:14.5px;margin-bottom:2px}
+.hero .btn.ghost{background:transparent;color:var(--hero-ink);border:1.5px solid rgba(255,255,255,.35)}
+.hero .btn:not(.ghost){background:var(--accent);color:var(--accent-ink)}
+.hero .lnk{color:var(--hero-ink);opacity:.85;text-decoration:underline;font-size:13.5px;text-align:center}
+
+/* cartes profil */
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden;margin-bottom:16px}
+.pcard .ph{position:relative;aspect-ratio:4/3.6;cursor:pointer}
+.pcard .grad{position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(6,20,26,.82))}
+.pcard .pov{position:absolute;left:16px;right:90px;bottom:14px;color:#fff}
+.pcard .pov h3{font-size:25px;font-weight:800}
+.pcard .pov p{font-size:13.5px;opacity:.92;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.pcard .score{position:absolute;right:12px;bottom:12px;background:var(--surface);border-radius:50%;padding:3px}
+.pbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.why{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.why li{display:flex;gap:9px;font-size:14px;align-items:flex-start}
+.why li .ic{color:var(--good);margin-top:2px}
+.why.gap li .ic{color:var(--warn)}
+.acts{display:grid;grid-template-columns:52px 1fr 1.5fr;gap:8px}
+.vbadge{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:3px 8px;border-radius:999px}
+.vbadge.no{background:rgba(255,190,80,.35)}
+.vbadge.inl{background:var(--primary-soft);color:var(--primary);backdrop-filter:none}
+.vbadge.inl.no{background:var(--warn-soft);color:var(--warn)}
+.ring{position:relative;display:grid;place-items:center;flex:none}
+.ring svg{position:absolute;inset:0;width:100%;height:100%}
+.ring b{font-family:var(--f-display);font-size:17px;font-weight:800;position:relative}
+.ring small{font-size:10px;font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-align:left;display:flex;flex-direction:column}
+.mini .ph{aspect-ratio:1/1.05;position:relative}
+.mini .sc{position:absolute;left:8px;top:8px;background:var(--surface);border-radius:999px;padding:3px 9px;font-size:12px;font-weight:800;color:var(--primary)}
+.mini .mb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px}
+.mini .mb b{font-family:var(--f-display);font-size:16px}
+.note{display:flex;gap:10px;background:var(--primary-soft);color:var(--ink);border-radius:16px;padding:12px 14px;font-size:13px}
+.note .ic{color:var(--primary);margin-top:1px}
+.note.warn{background:var(--warn-soft)}
+.note.warn .ic{color:var(--warn)}
+.note.bad{background:var(--bad-soft)}
+.note.bad .ic{color:var(--bad)}
+.empty{text-align:center;padding:36px 12px;display:flex;flex-direction:column;align-items:center;gap:12px;color:var(--muted)}
+.empty .big{width:72px;height:72px;border-radius:24px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center}
+.empty h3{color:var(--ink);font-size:19px}
+
+/* détail profil */
+.pd-hero{position:relative;aspect-ratio:1/1;margin:0 -16px;overflow:hidden}
+.pd-hero .grad{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,var(--bg))}
+.bars{display:flex;flex-direction:column;gap:12px}
+.bar .bh{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;margin-bottom:5px}
+.bar .bt{height:8px;border-radius:4px;background:var(--surface2);overflow:hidden}
+.bar .bt i{display:block;height:100%;border-radius:4px;background:var(--primary)}
+.bar .bt i.mid{background:var(--accent)}
+.bar .bt i.low{background:var(--warn)}
+.bar p{font-size:12.8px;color:var(--muted);margin-top:4px}
+.cmp{width:100%;border-collapse:collapse;font-size:13px}
+.cmp th{text-align:left;color:var(--muted);font-weight:600;padding:7px 0;font-size:12px}
+.cmp td{padding:8px 0;border-top:1px solid var(--line);vertical-align:top}
+.cmp td:first-child{color:var(--muted);width:30%}
+.sticky{display:flex;gap:10px;padding:12px 16px calc(12px);background:var(--bg);border-top:1px solid var(--line)}
+.sticky .btn{flex:1}
+
+/* navigation basse */
+.nav{display:flex;background:var(--surface);border-top:1px solid var(--line);padding:6px 6px 8px}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0;font-size:11px;font-weight:600;color:var(--muted);position:relative;border-radius:12px}
+.nav button.on{color:var(--primary)}
+.nav button.on .pill{background:var(--primary-soft)}
+.nav .pill{width:48px;height:28px;border-radius:14px;display:grid;place-items:center;position:relative}
+.nav .dot{position:absolute;top:-3px;right:-2px;min-width:17px;height:17px;border-radius:9px;background:var(--heart);color:#fff;font-size:10.5px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+
+/* messagerie */
+.conv{display:flex;gap:12px;align-items:center;padding:12px 4px;width:100%;text-align:left;border-bottom:1px solid var(--line)}
+.conv .lm{font-size:13.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.conv.unread .lm{color:var(--ink);font-weight:600}
+.udot{min-width:20px;height:20px;border-radius:10px;background:var(--heart);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 6px}
+.msgs{flex:1;min-height:0;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.b{max-width:80%;padding:10px 14px;border-radius:18px;font-size:14.8px;position:relative;word-wrap:break-word;overflow-wrap:anywhere}
+.b.me{align-self:flex-end;background:var(--primary);color:var(--primary-ink);border-bottom-right-radius:6px}
+.b.them{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:6px}
+.b time{display:block;font-size:10.5px;opacity:.65;margin-top:3px;text-align:right}
+.b.sys{align-self:center;max-width:92%;background:var(--surface2);color:var(--muted);font-size:12.8px;text-align:center;border-radius:14px}
+.b.scam{border-color:var(--bad);background:var(--bad-soft)}
+.scamtag{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:12.5px;color:var(--bad);font-weight:600;flex-wrap:wrap}
+.typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:18px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+.composer{border-top:1px solid var(--line);background:var(--surface);padding:8px 12px 10px;display:flex;flex-direction:column;gap:8px}
+.starters{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.starters .chip{white-space:nowrap;flex:none;font-size:12.5px;padding:6px 12px}
+.cinput{display:flex;gap:8px}
+.cinput .in{min-height:46px;border-radius:23px}
+.send{width:46px;height:46px;border-radius:50%;background:var(--primary);color:var(--primary-ink);display:grid;place-items:center;flex:none}
+
+/* feuilles (modales) */
+.veil{position:absolute;inset:0;background:rgba(5,15,20,.55);z-index:30;display:flex;align-items:flex-end;animation:fd .18s}
+.sheet{background:var(--bg);width:100%;max-height:88%;border-radius:28px 28px 0 0;display:flex;flex-direction:column;animation:up .22s ease-out;overflow:hidden}
+.sheet.center{align-self:center;margin:0 16px;border-radius:28px;width:auto;max-height:90%}
+.veil.c{align-items:center}
+.sheet .sh{display:flex;align-items:center;gap:10px;padding:16px 18px 8px}
+.sheet .sh h3{flex:1;font-size:19px}
+.sheet .sb{overflow-y:auto;padding:6px 18px 20px;display:flex;flex-direction:column;gap:14px}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fd{from{opacity:0}to{opacity:1}}
+.mlist{display:flex;flex-direction:column}
+.mi{display:flex;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line);text-align:left;width:100%;font-weight:600}
+.mi:last-child{border-bottom:0}
+.mi.bad{color:var(--bad)}
+.matchfx{display:flex;justify-content:center;margin:6px 0}
+.matchfx .avs{width:96px;height:96px;border:4px solid var(--bg)}
+.matchfx .avs+.avs{margin-left:-22px}
+.toast{position:absolute;left:16px;right:16px;top:14px;z-index:60;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:16px;font-size:14px;font-weight:600;box-shadow:var(--shadow);transform:translateY(-120px);transition:transform .25s;pointer-events:none}
+.toast.show{transform:none}
+.nitem{display:flex;gap:12px;padding:12px;border-radius:16px;background:var(--surface);border:1px solid var(--line);text-align:left;width:100%}
+.nitem.unread{border-color:var(--primary)}
+.nitem .ni{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--primary-soft);color:var(--primary);flex:none}
+.ev{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-bottom:14px}
+.ev .eh{padding:16px;color:#fff;position:relative;min-height:108px;display:flex;flex-direction:column;justify-content:flex-end}
+.ev .eh h3{font-size:21px;font-weight:800}
+.ev .eb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px}
+.list a,.lrow{display:flex;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line);width:100%;text-align:left;font-weight:600}
+.lrow .ic:last-child{color:var(--muted)}
+.lrow span.s{font-weight:400;color:var(--muted);font-size:12.5px;display:block}
+.protobar{background:var(--accent-soft);color:var(--ink);font-size:11.5px;font-weight:600;text-align:center;padding:5px 10px;letter-spacing:.02em}
+.mission{padding:14px 16px;margin-bottom:14px;display:flex;flex-direction:column;gap:10px}
+.mhead{display:flex;align-items:center;gap:10px;text-align:left;width:100%}
+.mhead b{font-family:var(--f-display);font-size:16px;display:block}
+.mi2{display:flex;gap:10px;align-items:flex-start;font-size:13.8px}
+.mi2 .ck{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;margin-top:1px}
+.mi2.done .ck{background:var(--good);border-color:var(--good);color:#fff}
+.mi2.done .tx{color:var(--muted);text-decoration:line-through}
+.mi2.cur .ck{border-color:var(--accent)}
+.mi2 .hn{display:block;font-size:12.3px;color:var(--muted)}
+.tl{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.tl li{display:flex;gap:12px;font-size:14px}
+.tl b{min-width:62px;color:var(--primary);font-family:var(--f-display)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+</head>
+<body>
+<div id="stage"><div id="phone"><div id="view"></div><div id="toast" class="toast" role="status" aria-live="polite"></div></div></div>
+
+<script>
+'use strict';
+/* =====================================================================
+   ANCRAGE — code du prototype (un seul fichier, volontairement simple)
+   Plan du fichier :
+     1. Outils            4. Profils fictifs + événements
+     2. Questionnaire     5. État & stockage (remplaçable par une vraie base)
+     3. Moteur de compat. 6. Vues (écrans)   7. Actions   8. Démarrage
+   ===================================================================== */
+
+/* ---------- 1. OUTILS ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const NB=' ';
+const pctTxt=n=>n+NB+'%';
+
+const ICONS={
+ compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+ heart:'<path d="M12 20s-7.5-4.6-9.3-9.4C1.5 7.300 3.600 4 7 4c2 0 3.600 1.100 5 3 1.400-1.900 3-3 5-3 3.400 0 5.500 3.300 4.300 6.600C19.500 15.400 12 20 12 20z"/>',
+ chat:'<path d="M21 12a8 8 0 0 1-11.600 7.100L4 20l1-4.600A8 8 0 1 1 21 12z"/>',
+ calendar:'<rect x="3.500" y="5" width="17" height="15.500" rx="2.500"/><path d="M8 3v4M16 3v4M3.500 10h17"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 20.500c1-4 4-6 8-6s7 2 8 6"/>',
+ bell:'<path d="M6 16v-5a6 6 0 1 1 12 0v5l1.500 2h-15z"/><path d="M10 21h4"/>',
+ sliders:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+ filter:'<path d="M3 5h18l-7 8v6l-4-2v-4z"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ check:'<path d="m5 12.500 4.500 4.500L19 7.500"/>',
+ send:'<path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/>',
+ shield:'<path d="M12 3l8 3v6c0 4.500-3.200 8-8 9-4.800-1-8-4.500-8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+ flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+ ban:'<circle cx="12" cy="12" r="9"/><path d="M5.600 5.600l12.800 12.800"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>',
+ camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+ pin:'<path d="M12 21s-6-5.500-6-11a6 6 0 1 1 12 0c0 5.500-6 11-6 11z"/><circle cx="12" cy="10" r="2.200"/>',
+ sparkle:'<path d="M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+ chev:'<path d="m9 5 7 7-7 7"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ video:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/>',
+ more:'<circle cx="5" cy="12" r="1.300"/><circle cx="12" cy="12" r="1.300"/><circle cx="19" cy="12" r="1.300"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',
+ trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ users:'<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.8-3.500 3.400-5.500 6.500-5.500s5.700 2 6.500 5.500"/><path d="M16 5a3.500 3.500 0 0 1 0 6.500M18.500 15c1.700.8 2.700 2.600 3 5"/>',
+ anchor:'<circle cx="12" cy="5" r="2.500"/><path d="M12 7.500V21M7.500 11h9M4 14.500c0 3.500 3.600 6.500 8 6.500s8-3 8-6.500"/>',
+ moon:'<path d="M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/>',
+ star:'<path d="m12 3 2.700 5.600 6.100.9-4.400 4.300 1 6.100L12 17l-5.400 2.900 1-6.100-4.400-4.300 6.100-.9z"/>'
+};
+const ic=(n,s=22,extra='')=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${ICONS[n]||''}</svg>`;
+
+/* Avatars générés : motif géométrique + silhouette. Pas de photos réelles nécessaires. */
+let _g=0;
+function avatar(a){
+  if(a&&a.photo) return `<img class="av" src="${a.photo}" alt="">`;
+  const h=(a&&a.h)||180,pat=(a&&a.pat)||0,id='g'+(++_g);
+  const c1=`hsl(${h} 55% 34%)`,c2=`hsl(${(h+45)%360} 70% 58%)`,c3=`hsl(${(h+180)%360} 70% 82%)`;
+  let s='';
+  if(pat===0){for(let i=-2;i<12;i++)s+=`<line x1="${i*14}" y1="0" x2="${i*14-70}" y2="125" stroke="${c3}" stroke-width="5" opacity=".28"/>`}
+  if(pat===1){for(let r=0;r<7;r++)for(let c=0;c<5;c++){const x=c*24+(r%2?12:0),y=r*20+8;s+=`<path d="M${x} ${y-9}L${x+9} ${y}L${x} ${y+9}L${x-9} ${y}Z" fill="${c3}" opacity=".3"/>`}}
+  if(pat===2){for(let r=0;r<10;r++)for(let c=0;c<6;c++){const x=c*20+(r%2?10:0),y=r*14;s+=`<circle cx="${x}" cy="${y}" r="10" fill="none" stroke="${c3}" stroke-width="1.6" opacity=".4"/><circle cx="${x}" cy="${y}" r="5.500" fill="none" stroke="${c3}" stroke-width="1.400" opacity=".4"/>`}}
+  if(pat===3){for(let r=0;r<10;r++)for(let c=0;c<8;c++)s+=`<circle cx="${c*14+(r%2?7:0)}" cy="${r*14+4}" r="2.600" fill="${c3}" opacity=".45"/>`}
+  if(pat===4){for(let y=-4;y<130;y+=16)s+=`<polyline points="0,${y} 25,${y+12} 50,${y} 75,${y+12} 100,${y}" fill="none" stroke="${c3}" stroke-width="3" opacity=".4"/>`}
+  if(pat===5){for(let r=10;r<120;r+=14)s+=`<circle cx="80" cy="18" r="${r}" fill="none" stroke="${c3}" stroke-width="3" opacity=".35"/>`}
+  return `<svg class="av" viewBox="0 0 100 125" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Avatar"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="100" height="125" fill="url(#${id})"/>${s}<circle cx="50" cy="54" r="15" fill="hsl(${h} 35% 14%)" opacity=".82"/><path d="M16 126C16 96 33 80 50 80s34 16 34 46z" fill="hsl(${h} 35% 14%)" opacity=".82"/></svg>`;
+}
+const AV_CHOICES=[{pat:0,h:18},{pat:1,h:172},{pat:2,h:215},{pat:3,h:330},{pat:4,h:38},{pat:5,h:148},{pat:0,h:265},{pat:1,h:350},{pat:2,h:95},{pat:3,h:195},{pat:4,h:300},{pat:5,h:58}];
+
+/* ---------- 2. QUESTIONNAIRE : le « passeport de compatibilité » ---------- */
+const CITIES={'Ottawa':[45.4215,-75.6972],'Gatineau':[45.4765,-75.7013],'Montréal':[45.5019,-73.5674],'Laval':[45.6066,-73.7124],'Québec':[46.8139,-71.2080],'Sherbrooke':[45.4042,-71.8929],'Kingston':[44.2312,-76.4860],'Toronto':[43.6532,-79.3832]};
+const LANGS=['Français','Anglais','Arabe','Lingala','Swahili','Créole haïtien','Espagnol','Portugais','Hindi','Mandarin','Tagalog','Wolof','Persan','Ukrainien','Vietnamien','Kabyle'];
+const INTERESTS=['Cuisine','Voyages','Musique','Danse','Randonnée','Lecture','Cinéma','Sport','Bénévolat','Photographie','Langues','Jeux de société','Entrepreneuriat','Art','Nature','Mode'];
+const VALUES=[['honnetete','Honnêteté'],['loyaute','Loyauté'],['famille','Famille'],['foi','Foi'],['ambition','Ambition'],['liberte','Liberté'],['generosite','Générosité'],['curiosite','Curiosité'],['stabilite','Stabilité'],['humour','Humour'],['respect','Respect'],['ecoute','Écoute']];
+const vLabel=v=>(VALUES.find(x=>x[0]===v)||[0,v])[1];
+const O=(arr)=>arr.map(a=>({v:a[0],label:a[1],s:a[2]}));
+const QUESTIONS=[
+ {id:'q1',cat:'Engagement',type:'single',label:'Que signifie pour vous une relation sérieuse ?',flag:"la vision de l'engagement",opts:O([['mariage',"Un projet de mariage ou d'engagement durable",'Projet de mariage'],['durable','Une relation stable qui avance à notre rythme','Relation stable'],['decouverte','Apprendre à se connaître avant de définir la suite','Découverte sérieuse']]),same:'Vous voulez le même type de relation',close:"Vous avez une vision proche de l'engagement",gap:"Vous n'abordez pas l'engagement de la même façon"},
+ {id:'q2',cat:'Engagement',type:'single',label:"Dans combien de temps imaginez-vous vivre ensemble ?",flag:'le rythme du couple',opts:O([['rapide',"Dans l'année qui suit notre rencontre","Dans l'année"],['moyen',"D'ici un à deux ans","D'ici 1 à 2 ans"],['lent','Je prends mon temps, sans échéance','Sans échéance']]),same:'Même rythme pour construire votre vie à deux',close:'Vos rythmes pour avancer sont proches',gap:'Vos rythmes pour vivre ensemble diffèrent'},
+ {id:'q3',cat:'Famille',type:'single',label:'Souhaitez-vous avoir des enfants ?',flag:'les enfants',matrix:{'oui|oui':1,'oui|ouvert':.75,'ouvert|ouvert':1,'ouvert|non':.75,'non|non':1,'oui|non':0},opts:O([['oui',"Oui, c'est important pour moi",'Souhaite des enfants'],['ouvert',"Je suis ouvert(e) à la question",'Ouvert(e)'],['non',"Non, je n'en souhaite pas",'Sans enfants']]),same:'Même souhait concernant les enfants',close:'Vous êtes ouverts l\'un à l\'autre sur la question des enfants',gap:'Vos souhaits sur les enfants diffèrent'},
+ {id:'q4',cat:'Famille',type:'single',label:'Quelle place la famille occupe-t-elle dans votre quotidien ?',flag:'la place de la famille',opts:O([['centrale','Très présente, on se voit souvent','Très présente'],['equilibree','Importante, mais chacun garde son espace','Équilibrée'],['autonome',"Je privilégie mon autonomie",'Autonomie']]),same:'La famille occupe la même place dans vos vies',close:'Vous donnez une place proche à la famille',gap:'La place de la famille dans votre quotidien diffère'},
+ {id:'q5',cat:'Mobilité',type:'single',label:'Envisagez-vous de vivre durablement au Canada ?',flag:'le projet de vie au Canada',matrix:{'durable|durable':1,'durable|ouvert':.7,'durable|retour':.1,'ouvert|ouvert':1,'ouvert|retour':.6,'retour|retour':1},opts:O([['durable',"Oui, j'y construis ma vie","S'installe durablement"],['ouvert',"Je suis ouvert(e) selon les opportunités",'Ouvert(e)'],['retour','Je prévois de repartir un jour','Retour prévu']]),same:'Même projet de vie au Canada',close:"Vos projets d'installation sont compatibles",gap:"Vos projets d'installation au Canada diffèrent"},
+ {id:'q6',cat:'Mobilité',type:'single',label:'Seriez-vous prêt(e) à déménager au Canada pour votre couple ?',flag:"l'ouverture à déménager",opts:O([['oui','Oui, sans hésiter','Prêt(e)'],['peutetre','Peut-être, selon la situation','Peut-être'],['non','Non, je préfère rester où je suis','Préfère rester']]),same:'Même ouverture à déménager pour le couple',close:"Votre ouverture à déménager est proche",gap:'Votre ouverture à déménager diffère'},
+ {id:'q7',cat:'Valeurs',type:'multi',max:3,label:'Quelles valeurs sont essentielles dans votre couple ? (3 maximum)',opts:VALUES.map(v=>({v:v[0],label:v[1],s:v[1]}))},
+ {id:'q8',cat:'Valeurs',type:'single',label:'Quelle place la spiritualité ou la foi occupe-t-elle dans votre vie ?',flag:'la place de la foi',opts:O([['centrale','Centrale, elle guide ma vie','Centrale'],['importante','Importante, sans être au premier plan','Importante'],['discrete','Discrète, une affaire personnelle','Discrète'],['aucune',"Elle n'a pas de place",'Absente']]),same:'Même place accordée à la spiritualité',close:'La spiritualité compte de façon comparable pour vous',gap:'La place de la foi n\'est pas la même pour vous deux'},
+ {id:'q9',cat:'Communication',type:'single',label:'Comment gérez-vous les désaccords ?',flag:'la gestion des désaccords',matrix:{'parler|parler':1,'parler|pause':.8,'pause|pause':.85,'parler|eviter':.4,'pause|eviter':.55,'eviter|eviter':.4},opts:O([['parler',"J'en parle tout de suite",'En parle vite'],['pause',"Je prends du recul, puis j'en discute",'Prend du recul'],['eviter',"J'évite le conflit",'Évite le conflit']]),same:'Même façon de gérer les désaccords',close:'Vos manières de gérer les désaccords se complètent',gap:'Vous gérez les désaccords très différemment'},
+ {id:'q10',cat:'Communication',type:'single',label:'Comment vous ressourcez-vous ?',flag:'le besoin de vie sociale',opts:O([['calme','Seul(e) ou en petit comité','Calme'],['mixte','Un peu des deux','Mixte'],['sociable','Entouré(e) de beaucoup de monde','Sociable']]),same:'Même façon de vous ressourcer',close:'Des énergies sociales proches',gap:'Vos besoins de vie sociale diffèrent'},
+ {id:'q11',cat:'Culture',type:'single',label:'Quelle place souhaitez-vous donner aux traditions dans votre couple ?',flag:'la place des traditions',opts:O([['centrales','Centrales : on les transmet','Centrales'],['presentes','Présentes, avec des adaptations','Présentes'],['souples',"Légères : on invente nos rituels",'Souples']]),same:'Même place donnée aux traditions',close:'Votre rapport aux traditions est proche',gap:'Votre rapport aux traditions diffère'},
+ {id:'q12',cat:'Style de vie',type:'single',label:'Quel est votre week-end idéal ?',flag:'le style de vie',opts:O([['maison','À la maison : cuisine et repos','Maison'],['mixte','Un mélange des deux','Mixte'],['sorties','Sorties, activités, découvertes','Sorties']]),same:'Même week-end idéal',close:'Des rythmes de week-end proches',gap:'Vos week-ends idéaux diffèrent'}
+];
+const QIDS=QUESTIONS.map(q=>q.id);
+const Qn=id=>QUESTIONS.find(q=>q.id===id);
+const optOf=(id,v)=>Qn(id).opts.find(o=>o.v===v);
+const optShort=(id,v)=>{const o=optOf(id,v);return o?o.s:'—'};
+
+/* ---------- 3. MOTEUR DE COMPATIBILITÉ ----------
+   Score = somme pondérée de 7 dimensions (total 100 points).
+   Important (cahier des charges) : l'origine ou le statut migratoire n'entrent JAMAIS dans le calcul.
+   On compare des intentions, des valeurs, des projets de vie, une façon de communiquer, etc. */
+const DIMS=[
+ {id:'intention',label:'Intentions',w:22,qs:['q1','q2']},
+ {id:'projets',label:'Projets de vie',w:20,qs:['q3','q5','q6']},
+ {id:'valeurs',label:'Valeurs',w:18,qs:['q7','q8','q4']},
+ {id:'perso',label:'Personnalité & communication',w:12,qs:['q9','q10']},
+ {id:'culture',label:'Culture & langues',w:12,qs:['q11'],langs:true},
+ {id:'style',label:'Intérêts & style de vie',w:10,qs:['q12'],interests:true},
+ {id:'distance',label:'Distance',w:6,qs:[]}
+];
+function qSim(q,a,b){
+  if(a==null||b==null)return .5;
+  if(q.type==='multi'){if(!a.length||!b.length)return .5;const sh=a.filter(x=>b.includes(x)).length;return [.2,.6,.85,1][Math.min(sh,3)]}
+  if(q.matrix){const m=q.matrix;const r=m[a+'|'+b];return r!=null?r:(m[b+'|'+a]!=null?m[b+'|'+a]:.5)}
+  const vals=q.opts.map(o=>o.v);return 1-Math.abs(vals.indexOf(a)-vals.indexOf(b))/(vals.length-1);
+}
+function distKm(c1,c2){
+  const a=CITIES[c1],b=CITIES[c2];if(!a||!b)return 0;
+  const R=6371,r=x=>x*Math.PI/180,dLa=r(b[0]-a[0]),dLo=r(b[1]-a[1]);
+  const h=Math.sin(dLa/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dLo/2)**2;
+  return Math.round(2*R*Math.asin(Math.sqrt(h)));
+}
+const listFr=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' et '+a[a.length-1];
+function compat(me,p){
+  const shLangs=me.langs.filter(l=>p.langs.includes(l));
+  const shInt=me.interests.filter(i=>p.interests.includes(i));
+  const shVal=(me.answers.q7||[]).filter(v=>(p.answers.q7||[]).includes(v));
+  const km=distKm(me.city,p.city);
+  const dims=DIMS.map(d=>{
+    const items=[],pos=[],gap=[];
+    d.qs.forEach(id=>{
+      const q=Qn(id),a=me.answers[id],b=p.answers[id],s=qSim(q,a,b);items.push([s,1]);
+      if(id==='q7'){
+        if(shVal.length)pos.push('Valeurs partagées : '+listFr(shVal.map(vLabel)).toLowerCase());
+        else gap.push('Vous placez des valeurs différentes en priorité');
+      }else if(a===b&&s>=.95)pos.push(q.same);
+      else if(s>=.65)pos.push(q.close);
+      else if(s<.5)gap.push(q.gap);
+    });
+    if(d.langs){
+      const s=shLangs.length>=2?1:shLangs.length===1?.7:.2;items.push([s,1]);
+      if(shLangs.length)pos.push('Vous parlez tous deux '+listFr(shLangs.map(l=>l.toLowerCase())));
+      else gap.push("Aucune langue en commun pour l'instant");
+    }
+    if(d.interests){
+      const s=[.2,.5,.75,1][Math.min(shInt.length,3)];items.push([s*1.5,1.5]);
+      if(shInt.length)pos.push('Centres d\'intérêt communs : '+listFr(shInt.map(i=>i.toLowerCase())));
+    }
+    if(d.id==='distance'){
+      const s=km<=25?1:km<=100?.85:km<=250?.65:km<=550?.45:.25;items.push([s,1]);
+      if(km<=60)pos.push(km<=25?'Vous vivez dans la même région':'Vous vivez à '+km+' km l\'un de l\'autre');
+      else if(km>=250)gap.push(km+' km vous séparent');
+    }
+    const score=items.reduce((a,i)=>a+i[0],0)/items.reduce((a,i)=>a+i[1],0);
+    return {id:d.id,label:d.label,w:d.w,score:Math.min(1,score),pos,gap};
+  });
+  let total=dims.reduce((a,d)=>a+d.w*d.score,0);
+  const flags=[];
+  (me.critical||[]).forEach(id=>{const q=Qn(id);if(qSim(q,me.answers[id],p.answers[id])<.4)flags.push({q:id,text:'Point non négociable différent : '+q.flag})});
+  if(flags.length)total=Math.min(total,62);
+  total=Math.max(20,Math.min(98,Math.round(total)));
+  const reasons=[];
+  dims.slice().sort((a,b)=>b.w*b.score-a.w*a.score).forEach(d=>d.pos.forEach(t=>reasons.push({dim:d.label,text:t})));
+  return {score:total,dims,flags,reasons,shared:{langs:shLangs,interests:shInt,values:shVal},km,
+    gaps:dims.flatMap(d=>d.gap.map(t=>({dim:d.label,text:t})))};
+}
+const tier=s=>s>=85?'Excellente compatibilité':s>=72?'Très bonne compatibilité':s>=60?'Bonne compatibilité':'À explorer avec curiosité';
+const _cc={};
+function C(p){const me=state.user;const k=p.id+'|'+JSON.stringify([me.answers,me.langs,me.interests,me.city,me.critical]);return _cc[k]||(_cc[k]=compat(me,p))}
+
+/* ---------- 4. PROFILS FICTIFS ET ÉVÉNEMENTS ---------- */
+function mk(id,name,gender,age,city,origin,arrivee,job,verified,langs,interests,a,bio,x){
+  const ans={};QIDS.forEach((q,i)=>ans[q]=a[i]);
+  return Object.assign({id,name,gender,age,city,origin,arrivee,job,verified,langs,interests,answers:ans,bio,likesYou:false,responds:true},x);
+}
+const PROFILES=[
+ mk('samuel','Samuel','m',30,'Ottawa','RD Congo',2018,'Ingénieur logiciel',true,['Français','Lingala','Anglais'],['Musique','Danse','Cuisine','Sport'],['durable','moyen','oui','equilibree','durable','peutetre',['famille','loyaute','humour'],'importante','pause','sociable','presentes','mixte'],"Arrivé de Kinshasa pour mes études, je travaille maintenant dans la tech. Je cherche une relation sincère avec quelqu'un qui aime rire et construire.",{likesYou:true,opener:"Bonjour ! Ton profil m'a parlé, surtout ta vision de la famille. Comment s'est passée ta semaine ?",avatar:{pat:0,h:22}}),
+ mk('karim','Karim','m',32,'Gatineau','Algérie',2016,'Pharmacien',true,['Français','Arabe','Anglais'],['Cuisine','Lecture','Randonnée','Cinéma'],['durable','moyen','oui','centrale','durable','peutetre',['famille','respect','honnetete'],'importante','parler','mixte','presentes','maison'],"Pharmacien, passionné de cuisine méditerranéenne et de randonnées dans la Gatineau. Famille et honnêteté d'abord.",{avatar:{pat:1,h:196}}),
+ mk('mamadou','Mamadou','m',29,'Montréal','Sénégal',2019,'Analyste financier',true,['Français','Wolof','Anglais'],['Musique','Bénévolat','Sport','Entrepreneuriat'],['mariage','rapide','oui','centrale','durable','oui',['foi','famille','generosite'],'centrale','parler','sociable','centrales','sorties'],"Je m'implique dans mon association de quartier. Je cherche une partenaire pour fonder une famille ici, avec nos traditions.",{avatar:{pat:4,h:38}}),
+ mk('daniel','Daniel','m',34,'Toronto','Colombie',2015,'Designer UX',true,['Espagnol','Anglais','Français'],['Voyages','Photographie','Art','Cinéma'],['durable','lent','ouvert','autonome','ouvert','peutetre',['liberte','curiosite','ecoute'],'discrete','pause','mixte','souples','sorties'],"Entre Bogotá et Toronto, je collectionne les photos et les rencontres. J'aime les conversations qui prennent leur temps.",{responds:false,avatar:{pat:2,h:168}}),
+ mk('arjun','Arjun','m',31,'Kingston','Inde',2020,'Chercheur en biologie',true,['Hindi','Anglais','Français'],['Lecture','Randonnée','Cuisine','Jeux de société'],['durable','moyen','oui','equilibree','durable','peutetre',['ambition','honnetete','stabilite'],'importante','pause','calme','presentes','maison'],"Doctorant devenu chercheur. J'apprends le français et j'aimerais le pratiquer autour d'un bon repas.",{avatar:{pat:5,h:262}}),
+ mk('kevin','Kevin','m',36,'Laval','Canada',null,'Ingénieur sur plateforme pétrolière',false,['Français','Anglais'],['Voyages','Sport','Cinéma','Cuisine'],['durable','rapide','oui','equilibree','durable','oui',['honnetete','loyaute','famille'],'importante','parler','mixte','presentes','mixte'],"Souvent en déplacement pour le travail, mais prêt à me poser avec la bonne personne. Je réponds vite !",{likesYou:true,scam:true,avatar:{pat:3,h:340}}),
+ mk('jb','Jean-Baptiste','m',35,'Québec','Haïti',2012,'Enseignant',true,['Créole haïtien','Français','Anglais'],['Musique','Lecture','Bénévolat','Cuisine'],['durable','moyen','oui','centrale','durable','non',['foi','famille','loyaute'],'centrale','parler','mixte','centrales','maison'],"Enseignant au secondaire, chorale le dimanche. Je cherche une relation basée sur la foi, le respect et la tendresse.",{avatar:{pat:2,h:12}}),
+ mk('minh','Minh','m',30,'Montréal','Vietnam',2017,'Médecin résident',true,['Vietnamien','Français','Anglais'],['Cuisine','Nature','Lecture','Photographie'],['durable','moyen','ouvert','equilibree','ouvert','peutetre',['ambition','respect','ecoute'],'discrete','pause','calme','presentes','maison'],"Les gardes sont longues, mais je protège mes soirées pour cuisiner un bon phở. Calme, curieux, attentif.",{avatar:{pat:1,h:88}}),
+ mk('nadia','Nadia','f',27,'Ottawa','Liban',2020,'Architecte',true,['Français','Arabe','Anglais'],['Voyages','Art','Cuisine','Photographie'],['durable','moyen','oui','equilibree','durable','peutetre',['famille','curiosite','honnetete'],'importante','parler','mixte','presentes','mixte'],"Architecte entre deux cultures. J'aime les villes à pied, les marchés et les conversations franches.",{likesYou:true,opener:"Bonjour ! Contente de ce choix mutuel. Qu'est-ce qui t'a amené à ANCRAGE ?",avatar:{pat:5,h:330}}),
+ mk('grace','Grace','f',29,'Gatineau','Cameroun',2017,'Infirmière',true,['Français','Anglais'],['Danse','Cuisine','Bénévolat','Musique'],['mariage','moyen','oui','centrale','durable','oui',['foi','famille','generosite'],'centrale','parler','sociable','centrales','sorties'],"Infirmière dévouée, danseuse à mes heures. Je rêve d'un foyer chaleureux où l'on se retrouve autour de la table.",{avatar:{pat:4,h:28}}),
+ mk('maria','Maria Clara','f',31,'Montréal','Brésil',2018,'Responsable marketing',true,['Portugais','Français','Anglais','Espagnol'],['Danse','Voyages','Langues','Musique'],['durable','lent','ouvert','autonome','ouvert','peutetre',['liberte','humour','curiosite'],'discrete','pause','sociable','souples','sorties'],"Je parle quatre langues et je danse dans les trois. Je veux quelqu'un avec qui rire, voyager et rester curieux.",{avatar:{pat:3,h:140}}),
+ mk('priya','Priya','f',28,'Toronto','Inde',2019,'Ingénieure données',true,['Hindi','Anglais','Français'],['Cuisine','Danse','Cinéma','Lecture'],['durable','moyen','oui','centrale','durable','oui',['famille','stabilite','respect'],'importante','pause','mixte','presentes','maison'],"Mes parents sont à Brampton et ma famille compte beaucoup. J'aime les fêtes, le chai et les soirées cinéma.",{avatar:{pat:1,h:310}}),
+ mk('sofia','Sofia','f',26,'Québec','Ukraine',2022,'Graphiste',true,['Ukrainien','Français','Anglais'],['Nature','Randonnée','Lecture','Art'],['durable','moyen','ouvert','equilibree','durable','peutetre',['honnetete','loyaute','ecoute'],'discrete','parler','calme','souples','mixte'],"Arrivée il y a quatre ans, je reconstruis ma vie à Québec. Je cherche de la sincérité, de la douceur et de longues marches.",{avatar:{pat:5,h:205}}),
+ mk('aminata','Aminata','f',33,'Sherbrooke','Côte d’Ivoire',2014,'Comptable',true,['Français','Anglais'],['Cuisine','Bénévolat','Lecture','Mode'],['mariage','rapide','oui','centrale','durable','non',['foi','famille','loyaute'],'centrale','parler','mixte','centrales','maison'],"Comptable rigoureuse et cuisinière généreuse. Je sais ce que je veux : un mariage, des enfants, de la stabilité.",{avatar:{pat:0,h:355}}),
+ mk('leila','Leila','f',30,'Montréal','Iran',2019,'Traductrice',true,['Persan','Français','Anglais'],['Lecture','Cinéma','Art','Voyages'],['durable','moyen','ouvert','equilibree','ouvert','peutetre',['liberte','respect','curiosite'],'discrete','pause','calme','presentes','mixte'],"Je traduis des romans et je collectionne les cafés tranquilles. J'aime les échanges profonds et le thé trop sucré.",{responds:false,avatar:{pat:2,h:48}}),
+ mk('marites','Marites','f',29,'Ottawa','Philippines',2018,'Infirmière auxiliaire',true,['Tagalog','Anglais','Français'],['Musique','Cuisine','Bénévolat','Voyages'],['durable','moyen','oui','centrale','durable','oui',['famille','generosite','foi'],'importante','pause','sociable','presentes','sorties'],"Toujours entourée de cousins, de karaoké et de bons plats. Je cherche un partenaire gentil et fiable.",{avatar:{pat:3,h:175}})
+].map(p=>{p.avatar=p.avatar||{pat:0,h:180};return p});
+const prof=id=>PROFILES.find(p=>p.id===id);
+
+const EVENTS=[
+ {id:'e1',title:'Repas des racines',kind:'live',city:'Ottawa',when:'Sam. 12 décembre · 18 h',seats:12,color:'#0B5D63,#1B8A57',host:'Animatrice : Fatou',desc:'Atelier cuisine coopératif : chaque personne apporte la recette d\'un plat de chez elle. Conversations guidées sur les projets de vie autour de la table. Groupe de 12 adultes célibataires.'},
+ {id:'e2',title:'Au-delà des apparences',kind:'live',city:'Montréal',when:'Jeu. 17 décembre · 19 h',seats:10,color:'#7A2E6B,#DF4B57',host:'Animateur : Yanick',desc:'On discute d\'abord, on découvre les profils ensuite. Trois tours de conversation de 15 minutes pour se connaître au-delà de l\'image.'},
+ {id:'e3',title:'Salon vidéo : vivre à deux au Canada',kind:'online',city:'En ligne',when:'Mar. 15 décembre · 19 h 30',seats:16,color:'#1B3A6B,#4CC0C6',host:'Modéré par l\'équipe ANCRAGE',desc:'Salon thématique modéré, idéal si vous habitez loin des grands centres. Thème : projets de vie, famille et installation durable.'},
+ {id:'e4',title:'Marché du monde',kind:'live',city:'Gatineau',when:'Sam. 9 janvier · 14 h',seats:14,color:'#B96E08,#F2A33A',host:'Animatrice : Rose',desc:'Atelier coopératif : composer ensemble un panier de marché avec des ingrédients de huit cultures, puis le cuisiner à plusieurs.'}
+];
+EVENTS.forEach(e=>{e.prog=e.kind==='online'?[['19 h 30','Connexion et règles du salon'],['19 h 45','Discussion guidée en sous-groupes de 4'],['20 h 30','Questions à l\'animateur'],['21 h','Intérêts confidentiels dans l\'application']]:[['Accueil','Arrivée et lecture de la charte'],['+ 30 min','Atelier ou conversations guidées'],['+ 1 h 30','Tour de table : projets de vie'],['Fin','Intérêts confidentiels dans l\'application']]});
+const RESOURCES=[
+ {t:'Communiquer avec respect',tips:['Dites ce que vous attendez dès les premiers échanges.','Posez des questions ouvertes plutôt que des questions qui jugent.','Un « non » poli est une réponse complète : ne pas insister.']},
+ {t:'Reconnaître une fraude sentimentale',tips:['Méfiance si la personne demande de l\'argent, une carte-cadeau ou un virement, même pour une urgence.','Méfiance si elle refuse toujours un appel vidéo ou une rencontre.','Un profil non vérifié qui déclare son amour en quelques jours mérite de la prudence. Signalez-le.']},
+ {t:'Première rencontre en sécurité',tips:['Choisissez un lieu public et passez-y par vos propres moyens.','Prévenez une personne de confiance de l\'heure et du lieu.','Gardez vos coordonnées privées tant que vous ne vous sentez pas à l\'aise.']},
+ {t:'Relations interculturelles',tips:['Curiosité d\'abord : demandez ce qu\'une tradition représente pour l\'autre.','Parlez tôt des attentes sur la famille, les enfants et la religion.','Chaque couple invente ses propres rituels, ce n\'est pas un échec de s\'adapter.']}
+];
+const STARTERS=['Quelle place la famille occupe-t-elle pour toi ?','Quelles traditions aimerais-tu garder dans ta vie de couple ?','Quels sont tes objectifs professionnels ?','Comment vis-tu ta vie au Canada ?','Quel plat te rappelle la maison ?',"Qu'est-ce qu'une relation sérieuse pour toi ?"];
+const REPORT_REASONS=['Faux profil ou photo trompeuse',"Demande d'argent ou tentative de fraude",'Comportement irrespectueux ou harcelant','Pression pour partager mes coordonnées','Contenu inapproprié','Autre raison'];
+
+/* ---------- 5. ÉTAT & STOCKAGE ----------
+   Tout passe par l'objet Storage (sauvegarde locale dans le navigateur) et par prof()/PROFILES.
+   Pour passer à une vraie base de données (Firebase, Supabase…), il suffira de remplacer
+   Storage.load / Storage.save et de charger PROFILES depuis le serveur. */
+const KEY='ancrage_proto_v1';
+const Storage={
+  load(){try{const r=localStorage.getItem(KEY);return r?JSON.parse(r):null}catch(e){return null}},
+  save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}},
+  clear(){try{localStorage.removeItem(KEY)}catch(e){}}
+};
+const defFilters=()=>({ageMin:18,ageMax:60,km:1000,intent:'all',kids:'all',canada:'all',lang:'all',minScore:0,verified:false});
+const freshState=()=>({user:null,liked:[],passed:[],blocked:[],reported:[],matches:[],weekly:[],convos:{},notifs:[],events:[],
+  settings:{theme:'auto',notif:{messages:true,matches:true,events:true}},filters:defFilters(),journey:{done:{},t0:null},fb:{opened:false}});
+let state=Storage.load()||freshState();
+if(!state.filters)state.filters=defFilters();
+if(!state.journey)state.journey={done:{},t0:null};
+if(!state.fb)state.fb={opened:false};
+const newUi=s=>({screen:s,tab:'discover',stack:[],sheet:null,draft:null,qi:0,seg:{discover:'sel',matches:'m'},typing:null,starters:false,missionOpen:false,results:null});
+let ui=newUi(state.user?'app':'home');
+const scrollMem={};let lastKey='';
+
+const isMatch=id=>state.matches.some(m=>m.id===id);
+const decided=id=>state.liked.includes(id)||state.passed.includes(id)||state.blocked.includes(id);
+function eligible(p){
+  const u=state.user,pr=u.prefs;
+  if(state.blocked.includes(p.id))return false;
+  if(pr.seek!=='all'&&p.gender!==pr.seek)return false;
+  if(p.age<pr.ageMin||p.age>pr.ageMax)return false;
+  if(distKm(u.city,p.city)>pr.maxKm)return false;
+  if(pr.intents&&!pr.intents.includes(p.answers.q1))return false;
+  if(pr.needLang&&!u.langs.some(l=>p.langs.includes(l)))return false;
+  return true;
+}
+function refillWeekly(reset){
+  if(reset)state.weekly=[];
+  state.weekly=state.weekly.filter(id=>!decided(id)&&eligible(prof(id)));
+  const pool=PROFILES.filter(p=>!decided(p.id)&&!state.weekly.includes(p.id)&&eligible(p)).sort((a,b)=>C(b).score-C(a).score);
+  while(state.weekly.length<3&&pool.length)state.weekly.push(pool.shift().id);
+}
+function receivedList(){return PROFILES.filter(p=>p.likesYou&&!decided(p.id)&&eligible(p))}
+function sentList(){return state.liked.filter(id=>!isMatch(id)&&!state.blocked.includes(id)).map(prof)}
+function unreadTotal(){return Object.keys(state.convos).filter(id=>!state.blocked.includes(id)).reduce((a,id)=>a+(state.convos[id].unread||0),0)}
+function notifUnread(){return state.notifs.filter(n=>!n.read).length}
+function addNotif(type,text,id){state.notifs.unshift({id:uid(),type,text,id,t:Date.now(),read:false})}
+
+function makeDemoUser(){
+  const answers={q1:'durable',q2:'moyen',q3:'oui',q4:'equilibree',q5:'durable',q6:'peutetre',q7:['famille','honnetete','respect'],q8:'importante',q9:'pause',q10:'mixte',q11:'presentes',q12:'mixte'};
+  return {id:'me',name:'Aïcha',email:'aicha@exemple.ca',age:28,gender:'f',city:'Ottawa',origin:'Maroc',arrivee:2019,job:'Infirmière',
+    bio:"Arrivée de Casablanca il y a sept ans. J'aime cuisiner, marcher au bord du canal et les conversations sincères.",
+    langs:['Français','Arabe','Anglais'],interests:['Cuisine','Voyages','Lecture','Randonnée'],avatar:{pat:5,h:330},
+    answers,critical:['q3','q5'],prefs:{seek:'m',ageMin:26,ageMax:38,maxKm:300,intents:['mariage','durable','decouverte'],needLang:true},
+    verified:false,privacy:{showOrigin:true,showDistance:true,showAnswers:true,paused:false}};
+}
+/* Parcours de test : progression affichée dans la carte « Parcours de test » */
+const JOURNEY=[
+ ['discover','Découvrir votre sélection de la semaine','Parcourez les profils proposés dans l\'onglet Découvrir.'],
+ ['profile','Ouvrir un profil et lire la compatibilité','Touchez une carte : le score est expliqué dimension par dimension.'],
+ ['like','Manifester votre intérêt','Touchez « Mon intérêt » sur un profil.'],
+ ['match','Obtenir un match','Il arrive quelques secondes après votre intérêt, ou acceptez un intérêt reçu (onglet Matchs).'],
+ ['chat','Envoyer un message','Ouvrez une conversation, écrivez ou touchez « Idées de questions ».'],
+ ['events','Consulter un événement TABLE DES CULTURES','Onglet Événements : touchez « Détails » sur un événement.'],
+ ['me','Modifier une réponse de votre passeport','Profil, Mon passeport : changez une réponse et voyez les scores bouger.']
+];
+const jDone=()=>JOURNEY.filter(j=>state.journey.done[j[0]]).length;
+function mark(k){
+  if(!state.user||state.journey.done[k])return;
+  state.journey.done[k]=true;
+  if(jDone()===JOURNEY.length)setTimeout(()=>{if(ui.screen==='app'&&!ui.sheet){ui.sheet={name:'done'};render()}else toast('Parcours terminé ! Donnez votre avis dans l\'onglet Profil.')},1000);
+}
+function seedDemo(){
+  const h=3600e3,n=Date.now();
+  state.liked.push('minh');state.matches.push({id:'minh',t:n-26*h});
+  state.convos.minh={contact:'none',unread:1,msgs:[
+    {id:uid(),from:'them',text:'Bonjour Aïcha ! Ravi de ce match. Tu cuisines souvent ?',t:n-26*h},
+    {id:uid(),from:'me',text:'Bonjour Minh ! Oui, presque tous les soirs. Et toi ?',t:n-25*h},
+    {id:uid(),from:'them',text:'Surtout le week-end. Je prépare un bon phở quand mes gardes me laissent respirer.',t:n-2*h}]};
+  addNotif('message','Minh vous a écrit.','minh');
+}
+function startApp(user,opts){
+  opts=opts||{};
+  state=freshState();state.user=user;state.journey.t0=Date.now();
+  addNotif('system','Bienvenue sur ANCRAGE. Votre passeport de compatibilité est prêt.');
+  if(opts.seed)seedDemo();
+  refillWeekly(true);
+  addNotif('match','Votre sélection de la semaine est prête : '+state.weekly.length+' profils choisis pour vous.');
+  if(receivedList().length)addNotif('match',receivedList()[0].name+' a manifesté son intérêt pour votre profil.',receivedList()[0].id);
+  ui=newUi('app');ui.sheet={name:'welcome'};
+  mark('discover');
+  applyTheme();render();
+}
+
+/* ---------- 6. VUES ---------- */
+const nbsp=s=>s.replace(/ ([%?!:;»])/g,NB+'$1');
+function applyTheme(){const t=state.settings.theme;if(t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',t)}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),3200)}
+function ring(score,size=58,sw=6){
+  const r=(size-sw)/2,c=2*Math.PI*r,col=score>=80?'var(--primary)':score>=65?'var(--accent)':'var(--warn)';
+  return `<div class="ring" style="width:${size}px;height:${size}px"><svg viewBox="0 0 ${size} ${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--line)" stroke-width="${sw}"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${c*score/100} ${c}" transform="rotate(-90 ${size/2} ${size/2})"/></svg><b style="font-size:${Math.round(size/3.4)}px">${score}<small>%</small></b></div>`;
+}
+const vb=(p,inl)=>p.verified?`<span class="vbadge ${inl?'inl':''}">${ic('shield',13)} Identité vérifiée</span>`:`<span class="vbadge no ${inl?'inl':''}">${ic('info',13)} Non vérifié</span>`;
+const bell=()=>`<button class="iconbtn" data-act="sheet" data-name="notifs" aria-label="Notifications">${ic('bell',21)}${notifUnread()?`<span class="dot">${notifUnread()}</span>`:''}</button>`;
+const backTop=(title,right='')=>`<header class="top"><button class="iconbtn" data-act="back" aria-label="Retour">${ic('back',21)}</button><div class="ttl">${esc(title)}</div>${right||'<span style="width:42px"></span>'}</header>`;
+function showDist(p){return state.user&&state.user.privacy.showDistance!==false}
+
+/* --- Accueil --- */
+function vHome(){
+  const pile=[0,1,2,3,4].map(i=>`<div class="avs">${avatar({pat:AV_CHOICES[i*2].pat,h:AV_CHOICES[i*2].h})}</div>`).join('');
+  return `<div class="hero">
+   <div class="brand">${ic('anchor',24)} ANCRAGE</div>
+   <div class="facepile" aria-hidden="true">${pile}</div>
+   <div class="stack" style="gap:10px"><h1>De la rencontre à la <em>connexion</em>.</h1>
+   <p class="lead">Des rencontres sérieuses pensées pour les personnes immigrantes : on part de vos valeurs et de vos projets de vie, pas d'un défilement sans fin de photos.</p></div>
+   <div class="pr4"><div><b>Intention explicite</b>Chacun sait pourquoi il est là.</div><div><b>Compatibilité réfléchie</b>Trois suggestions par semaine.</div><div><b>Consentement mutuel</b>On n'écrit qu'après un choix partagé.</div><div><b>Sécurité</b>Signalement, blocage, anti-fraude.</div></div>
+   <div class="stack" style="margin-top:auto"><button class="btn block" data-act="demo">Commencer la démo</button>
+   <p class="lnk" style="text-decoration:none;opacity:.8;margin-top:-4px">Test de 5 à 10 minutes · profil de démo prêt à l'emploi</p>
+   <button class="btn block ghost" data-act="go" data-screen="signup">Créer mon propre profil fictif</button>
+   <p class="lnk" style="opacity:.65;text-decoration:none;font-size:12px">Prototype de test : aucune vraie information demandée. Profils et messages fictifs, rien n'est envoyé.</p></div>
+  </div>`;
+}
+
+/* --- Onboarding --- */
+const stepBar=(n)=>`<div class="top" style="padding-bottom:4px"><button class="iconbtn" data-act="ob-back" aria-label="Retour">${ic('back',21)}</button><div class="grow"><div class="eyebrow" style="margin-bottom:6px">Étape ${n} sur 5</div><div class="prog"><i style="width:${n*20}%"></i></div></div></div>`;
+function chipsMulti(path,list,sel,max){return `<div class="chips">${list.map(x=>`<button class="chip ${sel.includes(x)?'on':''}" data-act="toggle" data-path="${path}" data-val="${esc(x)}" data-max="${max||''}" aria-pressed="${sel.includes(x)}">${esc(x)}</button>`).join('')}</div>`}
+function vSignup(){
+  const d=ui.draft;
+  return `<div class="page">${stepBar(1)}<div class="scroll"><div class="stack" style="gap:16px">
+   <div><h2 style="font-size:27px;font-weight:800">Créons votre profil</h2><p class="muted" style="margin-top:6px">Aucune vraie information n'est nécessaire : c'est un prototype. Vous pouvez utiliser un prénom inventé.</p></div>
+   <label class="f">Prénom (fictif possible)<input class="in" data-model="draft.name" value="${esc(d.name)}" placeholder="Ex. Sam" autocomplete="off"></label>
+   <div class="row" style="gap:12px"><label class="f grow">Âge<input class="in" type="number" min="18" max="90" data-model="draft.age" value="${esc(d.age)}" placeholder="28"></label>
+   <label class="f grow">Ville<select class="in" data-model="draft.city">${Object.keys(CITIES).map(c=>`<option ${d.city===c?'selected':''}>${c}</option>`).join('')}</select></label></div>
+   <div class="f">Je suis<div class="seg" style="margin-top:2px"><button class="${d.gender==='f'?'on':''}" data-act="set" data-path="draft.gender" data-val="f">Une femme</button><button class="${d.gender==='m'?'on':''}" data-act="set" data-path="draft.gender" data-val="m">Un homme</button></div></div>
+   <div class="note">${ic('lock',20)}<span>Ni courriel, ni mot de passe, ni photo. Tout reste dans votre navigateur et vous pouvez tout effacer à tout moment.</span></div>
+   <button class="btn block" data-act="signup-next">Continuer</button></div></div></div>`;
+}
+function avatarPicker(d){
+  return `<div class="f">Mon avatar<div class="avpick" style="margin-top:6px">${AV_CHOICES.map((a,i)=>`<button class="${d.avatar.pat===a.pat&&d.avatar.h===a.h?'on':''}" data-act="pick-av" data-i="${i}" aria-label="Avatar ${i+1}">${avatar(a)}</button>`).join('')}</div></div>`;
+}
+function vSetup(edit){
+  const d=ui.draft;
+  const head=edit?backTop('Modifier mon profil'):stepBar(2);
+  return `<div class="page">${head}<div class="scroll"><div class="stack" style="gap:16px">
+   ${edit?'':`<div><h2 style="font-size:27px;font-weight:800">Votre profil</h2><p class="muted" style="margin-top:6px">Choisissez un avatar, vos langues et vos centres d'intérêt. Trois secondes suffisent.</p></div>`}
+   ${avatarPicker(d)}
+   ${edit?`<label class="f">Profession<input class="in" data-model="draft.job" value="${esc(d.job)}" placeholder="Ex. Infirmière, ingénieur…"></label>
+   <label class="f">À propos de moi<textarea class="in" data-model="draft.bio" maxlength="280" placeholder="Ce qui compte pour vous, ce que vous cherchez…">${esc(d.bio)}</textarea></label>
+   <div class="row" style="gap:12px"><label class="f grow">Pays d'origine <span class="hint">(facultatif)</span><input class="in" data-model="draft.origin" value="${esc(d.origin)}" placeholder="Ex. Maroc"></label>
+   <label class="f" style="width:110px">Arrivé(e) en<input class="in" type="number" data-model="draft.arrivee" value="${esc(d.arrivee||'')}" placeholder="2019"></label></div>
+   <label class="f">Ville<select class="in" data-model="draft.city">${Object.keys(CITIES).map(c=>`<option ${d.city===c?'selected':''}>${c}</option>`).join('')}</select></label>`:''}
+   <div class="f">Langues que je parle<div style="margin-top:4px">${chipsMulti('draft.langs',LANGS,d.langs)}</div></div>
+   <div class="f">Centres d'intérêt <span class="hint">(6 maximum)</span><div style="margin-top:4px">${chipsMulti('draft.interests',INTERESTS,d.interests,6)}</div></div>
+   <button class="btn block" data-act="${edit?'save-profile':'setup-next'}">${edit?'Enregistrer':'Continuer'}</button></div></div></div>`;
+}
+function vPassport(edit){
+  const d=ui.draft,i=ui.qi,q=QUESTIONS[i],ans=d.answers[q.id];
+  const head=edit?backTop('Passeport de compatibilité'):stepBar(3);
+  let opts;
+  if(q.type==='multi'){
+    const sel=ans||[];
+    opts=`<div class="chips">${q.opts.map(o=>`<button class="chip ${sel.includes(o.v)?'on':''}" data-act="toggle" data-path="draft.answers.${q.id}" data-val="${o.v}" data-max="${q.max}" aria-pressed="${sel.includes(o.v)}">${esc(o.label)}</button>`).join('')}</div>`;
+  }else{
+    opts=`<div class="stack" style="gap:10px">${q.opts.map(o=>`<button class="opt ${ans===o.v?'on':''}" data-act="ans" data-q="${q.id}" data-v="${o.v}"><span class="rd">${ans===o.v?ic('check',14):''}</span><span>${esc(o.label)}</span></button>`).join('')}</div>`;
+  }
+  const crit=d.critical.includes(q.id);
+  const ok=q.type==='multi'?(ans&&ans.length):ans;
+  const last=i===QUESTIONS.length-1;
+  return `<div class="page">${head}<div class="scroll"><div class="stack" style="gap:16px">
+   <div class="row" style="justify-content:space-between"><span class="eyebrow">${q.cat} · ${i+1}/${QUESTIONS.length}</span><span class="chip tag">${ic('lock',12)} Confidentiel</span></div>
+   <div class="prog"><i style="width:${(i+1)/QUESTIONS.length*100}%"></i></div>
+   ${i===0&&!edit?`<button class="btn soft sm" style="align-self:flex-start" data-act="fill-passport">${ic('sparkle',16)} Remplir avec des réponses suggérées</button>`:''}
+   ${i===0?`<div class="note">${ic('sparkle',20)}<span>Ce passeport sert à comparer vos valeurs et vos projets de vie. Il ne prédit pas le succès d'un couple, et il ne regarde jamais votre origine.</span></div>`:''}
+   <h2 style="font-size:23px;font-weight:700">${esc(q.label)}</h2>
+   ${opts}
+   ${q.type==='single'?`<button class="sw card" style="padding:12px 14px" data-act="crit" data-q="${q.id}"><span style="color:var(--primary)">${ic('lock',22)}</span><span class="t"><b>Non négociable</b><span>Si l'autre personne répond très différemment, son score reste limité.</span></span><span class="tg ${crit?'on':''}"></span></button>`:''}
+   <div class="row" style="gap:10px"><button class="btn ghost" style="flex:1" data-act="q-prev" ${i===0?'disabled':''}>Précédent</button><button class="btn" style="flex:2" data-act="${last?(edit?'save-passport':'passport-next'):'q-next'}" ${ok?'':'disabled'}>${last?(edit?'Enregistrer':'Terminer'):'Suivant'}</button></div>
+  </div></div></div>`;
+}
+function prefsForm(d){
+  const p=d.prefs;
+  return `<div class="stack" style="gap:18px">
+   <div class="f">Je souhaite rencontrer<div class="seg" style="margin-top:2px">${[['m','Des hommes'],['f','Des femmes'],['all','Tous']].map(x=>`<button class="${p.seek===x[0]?'on':''}" data-act="set" data-path="draft.prefs.seek" data-val="${x[0]}">${x[1]}</button>`).join('')}</div></div>
+   <div class="f"><div class="row" style="justify-content:space-between"><span>Âge minimum</span><b id="o_amin">${p.ageMin} ans</b></div><input type="range" min="18" max="70" data-model="draft.prefs.ageMin" data-out="o_amin" data-unit=" ans" value="${p.ageMin}"></div>
+   <div class="f"><div class="row" style="justify-content:space-between"><span>Âge maximum</span><b id="o_amax">${p.ageMax} ans</b></div><input type="range" min="18" max="70" data-model="draft.prefs.ageMax" data-out="o_amax" data-unit=" ans" value="${p.ageMax}"></div>
+   <div class="f"><div class="row" style="justify-content:space-between"><span>Distance maximale</span><b id="o_km">${p.maxKm} km</b></div><input type="range" min="25" max="1000" step="25" data-model="draft.prefs.maxKm" data-out="o_km" data-unit=" km" value="${p.maxKm}"></div>
+   <div class="f">Objectifs relationnels acceptés<div class="stack" style="gap:8px;margin-top:4px">${Qn('q1').opts.map(o=>`<button class="opt ${p.intents.includes(o.v)?'on':''}" data-act="toggle" data-path="draft.prefs.intents" data-val="${o.v}"><span class="rd">${p.intents.includes(o.v)?ic('check',14):''}</span><span>${esc(o.s)}</span></button>`).join('')}</div></div>
+   <button class="sw" data-act="flip" data-path="draft.prefs.needLang"><span class="t"><b>Au moins une langue en commun</b><span>Pour pouvoir échanger facilement.</span></span><span class="tg ${p.needLang?'on':''}"></span></button>
+  </div>`;
+}
+function vPrefs(edit){
+  const d=ui.draft;
+  return `<div class="page">${edit?backTop('Préférences de recherche'):stepBar(4)}<div class="scroll"><div class="stack" style="gap:16px">
+   ${edit?'':`<div><h2 style="font-size:27px;font-weight:800">Vos préférences</h2><p class="muted" style="margin-top:6px">Vous pourrez les modifier à tout moment.</p></div>`}
+   ${prefsForm(d)}
+   <button class="btn block" data-act="${edit?'save-prefs':'prefs-next'}">${edit?'Enregistrer':'Continuer'}</button></div></div></div>`;
+}
+function vConsent(){
+  return `<div class="page">${stepBar(5)}<div class="scroll"><div class="stack" style="gap:14px">
+   <div><h2 style="font-size:27px;font-weight:800">Presque prêt</h2><p class="muted" style="margin-top:6px">Voici les engagements de la communauté ANCRAGE.</p></div>
+   <div class="card stack" style="gap:8px"><b style="font-family:var(--f-display)">Charte de conduite</b>${['Je suis honnête sur mes intentions.','Je respecte les limites et le « non » des autres.','Je ne demande jamais d\'argent.','Je protège la vie privée des autres membres.'].map(t=>`<div class="row" style="align-items:flex-start;gap:8px"><span style="color:var(--good)">${ic('check',18)}</span><span class="small">${t}</span></div>`).join('')}</div>
+   <div class="note warn">${ic('info',20)}<span>Prototype de test : les profils, les messages et les vérifications sont fictifs. Votre sélection va maintenant être calculée à partir de vos réponses.</span></div>
+   <button class="btn block" data-act="finish">Découvrir ma sélection</button></div></div></div>`;
+}
+
+/* --- Navigation principale --- */
+function nav(){
+  const items=[['discover','compass','Découvrir',0],['matches','heart','Matchs',receivedList().length],['messages','chat','Messages',unreadTotal()],['events','calendar','Événements',0],['me','user','Profil',0]];
+  return `<nav class="nav" aria-label="Navigation principale">${items.map(i=>`<button class="${ui.tab===i[0]?'on':''}" data-act="tab" data-tab="${i[0]}" aria-label="${i[2]}"><span class="pill">${ic(i[1],22)}${i[3]?`<span class="dot">${i[3]}</span>`:''}</span>${i[2]}</button>`).join('')}</nav>`;
+}
+const segBtn=(ns,key,label,cur,count)=>`<button class="${cur===key?'on':''}" data-act="seg" data-ns="${ns}" data-key="${key}">${label}${count?`<span class="cnt">${count}</span>`:''}</button>`;
+
+/* --- Carte « Parcours de test » --- */
+function vMission(){
+  const n=jDone(),tot=JOURNEY.length,next=JOURNEY.find(j=>!state.journey.done[j[0]]),open=ui.missionOpen,fin=!next;
+  return `<section class="card mission" aria-label="Parcours de test">
+   <button class="mhead" data-act="mission-toggle" aria-expanded="${open}"><span class="grow"><span class="eyebrow">Parcours de test · ${n}/${tot}</span><b>${fin?'Parcours terminé, merci !':esc(next[1])}</b></span>${ic(open?'x':'chev',18)}</button>
+   <div class="prog"><i style="width:${n/tot*100}%"></i></div>
+   ${open?`<div class="stack" style="gap:10px">${JOURNEY.map(j=>{const d=state.journey.done[j[0]],cur=next&&next[0]===j[0];return `<div class="mi2 ${d?'done':''} ${cur?'cur':''}"><span class="ck">${d?ic('check',14):''}</span><span class="tx">${esc(j[1])}${cur?`<span class="hn">${esc(j[2])}</span>`:''}</span></div>`}).join('')}</div>`:(next?`<p class="small muted">${esc(next[2])}</p>`:'')}
+   ${fbLink('btn '+(fin||n>=5?'':'ghost')+' sm',ic('chat',16)+' Donner mon avis','align-self:flex-start')}
+  </section>`;
+}
+
+/* --- Découvrir --- */
+function cardBig(p){
+  const c=C(p),top=c.reasons.slice(0,3);
+  return `<article class="pcard"><div class="ph" data-act="open" data-name="profile" data-id="${p.id}" role="button" tabindex="0" aria-label="Voir le profil de ${esc(p.name)}">${avatar(p.avatar)}<div class="grad"></div>
+   <div class="pov">${vb(p)}<h3 style="margin-top:6px">${esc(p.name)}, ${p.age}</h3><p>${ic('pin',14)} ${p.city}${showDist()?' · '+c.km+NB+'km':''}</p></div><div class="score">${ring(c.score,62,6)}</div></div>
+   <div class="pbody"><div><div class="eyebrow">${pctTxt(c.score)} compatible</div><p class="small muted" style="margin-top:2px">${esc(p.job)} · cherche ${esc(optShort('q1',p.answers.q1).toLowerCase())}</p></div>
+   <ul class="why">${top.map(r=>`<li>${ic('check',17)}<span>${esc(r.text)}</span></li>`).join('')}</ul>
+   ${c.flags.length?`<div class="note warn">${ic('info',18)}<span>${esc(c.flags[0].text)}</span></div>`:''}
+   <div class="acts"><button class="btn ghost" data-act="pass" data-id="${p.id}" aria-label="Passer">${ic('x',22)}</button><button class="btn soft" data-act="open" data-name="profile" data-id="${p.id}">Profil</button><button class="btn heart" data-act="like" data-id="${p.id}">${ic('heart',20)} Mon intérêt</button></div></div></article>`;
+}
+function cardMini(p){
+  const c=C(p);
+  return `<button class="mini" data-act="open" data-name="profile" data-id="${p.id}"><div class="ph">${avatar(p.avatar)}<span class="sc">${pctTxt(c.score)}</span></div><div class="mb"><b>${esc(p.name)}, ${p.age}</b><span class="xs muted">${p.city}${showDist()?' · '+c.km+NB+'km':''}</span></div></button>`;
+}
+function filterCount(){const f=state.filters,d=defFilters();return Object.keys(d).filter(k=>f[k]!==d[k]).length}
+function explorerList(){
+  const f=state.filters;
+  return PROFILES.filter(p=>!decided(p.id)&&eligible(p)&&!state.weekly.includes(p.id)).filter(p=>{
+    const c=C(p);
+    if(p.age<f.ageMin||p.age>f.ageMax)return false;
+    if(c.km>f.km)return false;
+    if(f.intent!=='all'&&p.answers.q1!==f.intent)return false;
+    if(f.kids!=='all'&&p.answers.q3!==f.kids)return false;
+    if(f.canada!=='all'&&p.answers.q5!==f.canada)return false;
+    if(f.lang!=='all'&&!p.langs.includes(f.lang))return false;
+    if(f.verified&&!p.verified)return false;
+    if(c.score<f.minScore)return false;
+    return true;
+  }).sort((a,b)=>C(b).score-C(a).score);
+}
+function vDiscover(){
+  refillWeekly(false);
+  const seg=ui.seg.discover;let body;
+  if(seg==='sel'){
+    const list=state.weekly.map(prof);
+    body=`<div class="note" style="margin-bottom:14px">${ic('sparkle',20)}<span><b>Votre sélection de la semaine.</b> Trois profils choisis pour vos valeurs, vos projets de vie et vos intentions. Prenez le temps de les découvrir.</span></div>`+
+      (list.length?list.map(cardBig).join(''):`<div class="empty"><div class="big">${ic('calendar',34)}</div><h3>Sélection terminée</h3><p>Vous avez répondu à toutes vos suggestions. Les prochaines arrivent dimanche.</p><button class="btn soft" data-act="next-week">Démo : passer à la semaine suivante</button></div>`);
+  }else{
+    const list=explorerList(),n=filterCount();
+    body=`<div class="note warn" style="margin-bottom:12px">${ic('info',20)}<span><b>Mode exploration (test).</b> Dans la vraie version, ANCRAGE limite les suggestions pour favoriser des choix réfléchis. Ce mode sert à tester les filtres.</span></div>
+     <div class="row" style="margin-bottom:12px"><button class="btn sm ghost" data-act="sheet" data-name="filters">${ic('filter',18)} Filtres${n?`<span class="cnt">${n}</span>`:''}</button>${n?'<button class="btn sm soft" data-act="reset-filters">Réinitialiser</button>':''}<span class="muted small grow" style="text-align:right">${list.length} profil${list.length>1?'s':''}</span></div>`+
+     (list.length?`<div class="grid2">${list.map(cardMini).join('')}</div>`:`<div class="empty"><div class="big">${ic('filter',32)}</div><h3>Aucun profil</h3><p>Aucun profil ne correspond à ces filtres. Essayez de les élargir.</p></div>`);
+  }
+  return `<header class="top"><h1>Découvrir</h1>${bell()}</header><div class="scroll" id="sc">${vMission()}<div class="seg" style="margin-bottom:14px">${segBtn('discover','sel','Ma sélection',seg,0)}${segBtn('discover','exp','Explorer',seg,0)}</div>${body}</div>`;
+}
+
+/* --- Matchs --- */
+function vMatches(){
+  const seg=ui.seg.matches,ms=state.matches.filter(m=>!state.blocked.includes(m.id)),rc=receivedList(),sn=sentList();let body;
+  if(seg==='m'){
+    body=ms.length?`<div class="grid2">${ms.map(m=>{const p=prof(m.id),c=C(p);return `<div class="mini"><button data-act="open" data-name="profile" data-id="${p.id}" style="text-align:left"><div class="ph">${avatar(p.avatar)}<span class="sc">${pctTxt(c.score)}</span></div><div class="mb"><b>${esc(p.name)}, ${p.age}</b><span class="xs muted">${p.city}</span></div></button><div style="padding:0 10px 10px"><button class="btn sm block" data-act="open" data-name="chat" data-id="${p.id}">${ic('chat',16)} Écrire</button></div></div>`}).join('')}</div>`:
+    `<div class="empty"><div class="big">${ic('heart',34)}</div><h3>Pas encore de match</h3><p>Un match naît d'un intérêt réciproque. Manifestez votre intérêt pour un profil de votre sélection.</p><button class="btn soft" data-act="tab" data-tab="discover">Voir ma sélection</button></div>`;
+  }else if(seg==='r'){
+    body=rc.length?`<div class="stack">${rc.map(p=>{const c=C(p);return `<div class="card stack" style="gap:12px"><div class="row" style="gap:12px"><button class="avs l" data-act="open" data-name="profile" data-id="${p.id}">${avatar(p.avatar)}</button><div class="grow"><b style="font-family:var(--f-display);font-size:17px">${esc(p.name)}, ${p.age}</b><div class="small muted">${p.city} · ${pctTxt(c.score)} compatible</div><div style="margin-top:4px">${vb(p,true)}</div></div></div><p class="small muted">${esc(p.name)} souhaite faire connaissance. Rien n'est partagé avant votre accord.</p><div class="row"><button class="btn ghost sm" style="flex:1" data-act="pass" data-id="${p.id}">Refuser</button><button class="btn soft sm" style="flex:1" data-act="open" data-name="profile" data-id="${p.id}">Voir le profil</button><button class="btn heart sm" style="flex:1.2" data-act="like" data-id="${p.id}">Accepter</button></div></div>`}).join('')}</div>`:
+    `<div class="empty"><div class="big">${ic('heart',34)}</div><h3>Aucun intérêt reçu</h3><p>Les personnes qui souhaitent vous connaître apparaîtront ici.</p></div>`;
+  }else{
+    body=sn.length?`<div class="stack">${sn.map(p=>`<button class="card row" style="gap:12px;text-align:left" data-act="open" data-name="profile" data-id="${p.id}"><span class="avs">${avatar(p.avatar)}</span><span class="grow"><b>${esc(p.name)}, ${p.age}</b><span class="small muted" style="display:block">En attente de sa réponse</span></span><span class="chip tag">${ic('clock',12)} En attente</span></button>`).join('')}</div>`:
+    `<div class="empty"><div class="big">${ic('send',32)}</div><h3>Aucun intérêt en attente</h3><p>Les intérêts que vous avez envoyés apparaîtront ici jusqu'à une réponse.</p></div>`;
+  }
+  return `<header class="top"><h1>Matchs</h1>${bell()}</header><div class="scroll" id="sc"><div class="seg" style="margin-bottom:14px">${segBtn('matches','m','Matchs',seg,0)}${segBtn('matches','r','Reçus',seg,rc.length)}${segBtn('matches','s','Envoyés',seg,0)}</div>${body}</div>`;
+}
+
+/* --- Messages --- */
+function fmtT(t){const d=new Date(t),n=new Date();return d.toDateString()===n.toDateString()?d.toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString('fr-CA',{day:'numeric',month:'short'})}
+function vMessages(){
+  const ids=state.matches.map(m=>m.id).filter(id=>!state.blocked.includes(id));
+  const rows=ids.map(id=>{const c=state.convos[id]||{msgs:[],unread:0},last=c.msgs.filter(m=>m.from!=='sys').slice(-1)[0];return {id,c,last,t:last?last.t:(state.matches.find(m=>m.id===id).t)}}).sort((a,b)=>b.t-a.t);
+  const body=rows.length?`<div>${rows.map(r=>{const p=prof(r.id);return `<button class="conv ${r.c.unread?'unread':''}" data-act="open" data-name="chat" data-id="${r.id}"><span class="avs l">${avatar(p.avatar)}</span><span class="grow"><span class="row" style="justify-content:space-between"><b style="font-family:var(--f-display);font-size:16.5px">${esc(p.name)}</b><span class="xs muted">${fmtT(r.t)}</span></span><span class="lm" style="display:block">${r.last?(r.last.from==='me'?'Vous : ':'')+esc(r.last.text):'Nouveau match · dites bonjour !'}</span></span>${r.c.unread?`<span class="udot">${r.c.unread}</span>`:''}</button>`}).join('')}</div>`:
+  `<div class="empty"><div class="big">${ic('chat',34)}</div><h3>Aucune conversation</h3><p>Une conversation s'ouvre seulement après un choix mutuel. C'est ce qui garde les échanges sincères.</p><button class="btn soft" data-act="tab" data-tab="discover">Voir ma sélection</button></div>`;
+  return `<header class="top"><h1>Messages</h1>${bell()}</header><div class="scroll" id="sc">${body}</div>`;
+}
+
+/* --- Événements : TABLE DES CULTURES --- */
+function vEvents(){
+  const reg=state.events;
+  return `<header class="top"><h1>Événements</h1>${bell()}</header><div class="scroll" id="sc">
+   <div class="note" style="margin-bottom:14px">${ic('users',20)}<span><b>TABLE DES CULTURES</b> : le volet physique d'ANCRAGE. De petits groupes, un animateur, des conversations guidées. Après chaque événement, vous exprimez votre intérêt en toute confidentialité.</span></div>
+   ${EVENTS.map(e=>{const on=reg.includes(e.id);return `<article class="ev"><div class="eh" style="background:linear-gradient(135deg,${e.color.split(',')[0]},${e.color.split(',')[1]})"><span class="vbadge" style="align-self:flex-start;margin-bottom:8px">${e.kind==='online'?ic('video',13)+' En ligne':ic('pin',13)+' '+e.city}</span><h3>${esc(e.title)}</h3></div>
+   <div class="eb"><div class="row wrap small" style="gap:14px"><span class="row" style="gap:5px">${ic('calendar',16)} ${e.when}</span><span class="row" style="gap:5px">${ic('users',16)} ${e.seats} places</span></div><p class="small">${esc(e.desc)}</p><p class="xs muted">${esc(e.host)} · Charte de conduite et signalement sur place</p>
+   <div class="row">${on?`<button class="btn soft sm grow" data-act="reg" data-id="${e.id}">${ic('check',16)} Inscrit(e)</button>`:`<button class="btn sm grow" data-act="reg" data-id="${e.id}">Je m'inscris</button>`}<button class="btn ghost sm" data-act="sheet" data-name="event" data-id="${e.id}">Détails</button></div></div></article>`}).join('')}
+  </div>`;
+}
+
+/* --- Mon profil --- */
+function completeness(u){let n=0;['bio','job','origin'].forEach(k=>u[k]&&n++);n+=u.langs.length?1:0;n+=u.interests.length>=3?1:0;n+=QIDS.every(q=>u.answers[q]&&(u.answers[q].length!==0))?2:0;n+=u.verified?1:0;n+=u.avatar.photo?1:0;return Math.min(100,Math.round(n/9*100))}
+function vMe(){
+  const u=state.user,cp=completeness(u);
+  const li=(icn,t,s,act,extra='')=>`<button class="lrow" data-act="${act}" ${extra}><span style="color:var(--primary)">${ic(icn,22)}</span><span class="grow">${t}${s?`<span class="s">${s}</span>`:''}</span>${ic('chev',18)}</button>`;
+  return `<header class="top"><h1>Mon profil</h1>${bell()}<button class="iconbtn" data-act="open" data-name="settings" aria-label="Paramètres">${ic('sliders',21)}</button></header><div class="scroll" id="sc"><div class="stack" style="gap:16px">
+   <div class="card row" style="gap:14px"><div class="avs xl">${avatar(u.avatar)}</div><div class="grow"><h2 style="font-size:24px;font-weight:800">${esc(u.name)}, ${u.age}</h2><div class="small muted">${ic('pin',13,'style="display:inline;vertical-align:-2px"')} ${u.city}${u.origin?' · '+esc(u.origin):''}</div><div style="margin:6px 0">${vb(u,true)}</div><div class="prog"><i style="width:${cp}%"></i></div><div class="xs muted" style="margin-top:3px">Profil complété à ${cp}${NB}%</div></div></div>
+   ${vMission()}
+   ${u.verified?'':`<div class="note warn">${ic('shield',20)}<span><b>Vérifiez votre identité</b> pour rassurer les autres membres. La vérification est proportionnée et ne demande jamais votre statut migratoire.<br><button class="btn sm accent" style="margin-top:8px" data-act="verify">Vérifier mon identité (simulation)</button></span></div>`}
+   <div class="card"><div class="eyebrow" style="margin-bottom:6px">À propos</div><p class="small">${esc(u.bio||'Ajoutez quelques mots sur vous.')}</p><div class="chips" style="margin-top:10px">${u.langs.map(l=>`<span class="chip tag">${ic('globe',12)} ${esc(l)}</span>`).join('')}${u.interests.map(l=>`<span class="chip">${esc(l)}</span>`).join('')}</div></div>
+   <div class="card" style="padding:4px 16px">
+    ${fbLink('lrow',`<span style="color:var(--primary)">${ic('chat',22)}</span><span class="grow">Donner mon avis sur ANCRAGE<span class="s">Quelques questions, environ 3 minutes</span></span>${ic('chev',18)}`)}
+    ${li('user','Modifier mon profil','Avatar, bio, langues, intérêts','open','data-name="edit-profile"')}
+    ${li('sparkle','Mon passeport de compatibilité',QIDS.every(q=>u.answers[q])?'12 réponses · '+u.critical.length+' non négociable'+(u.critical.length>1?'s':''):'À compléter','open','data-name="edit-passport"')}
+    ${li('sliders','Mes préférences de recherche',(u.prefs.seek==='m'?'Hommes':u.prefs.seek==='f'?'Femmes':'Tous')+' · '+u.prefs.ageMin+'–'+u.prefs.ageMax+' ans · '+u.prefs.maxKm+' km','open','data-name="edit-prefs"')}
+    ${li('book','Accompagnement et ressources','Communication, prévention des fraudes','open','data-name="resources"')}
+    ${li('shield','Centre de sécurité','Charte, conseils, personnes bloquées','open','data-name="safety"')}
+   </div></div></div>`;
+}
+
+/* --- Détail d'un profil --- */
+function vProfile(id){
+  const p=prof(id),c=C(p),u=state.user,matched=isMatch(id),liked=state.liked.includes(id);
+  const barCls=s=>s>=.75?'':s>=.55?'mid':'low';
+  const keyQ=['q1','q3','q5','q8','q11'];
+  const unv=!p.verified;
+  return `<div class="page">${backTop(p.name,`<button class="iconbtn" data-act="sheet" data-name="menu" data-id="${p.id}" aria-label="Plus d'options">${ic('more',21)}</button>`)}
+  <div class="scroll" id="sc" style="padding-top:0"><div class="stack" style="gap:18px">
+   <div class="pd-hero">${avatar(p.avatar)}<div class="grad"></div></div>
+   <div style="margin-top:-52px;position:relative" class="stack" style="gap:6px"><div class="row" style="gap:12px;align-items:flex-end"><div class="grow"><h2 style="font-size:31px;font-weight:800">${esc(p.name)}, ${p.age}</h2><div class="small muted row wrap" style="gap:10px;margin-top:4px"><span class="row" style="gap:4px">${ic('pin',14)} ${p.city}${showDist()?' · '+c.km+NB+'km':''}</span><span>${esc(p.job)}</span></div></div>${ring(c.score,70,7)}</div>
+    <div class="row wrap" style="margin-top:8px">${vb(p,true)}${p.origin&&state.user.privacy.showOrigin?`<span class="chip tag">${ic('globe',12)} ${esc(p.origin)}${p.arrivee?' · au Canada depuis '+p.arrivee:''}</span>`:''}</div></div>
+   ${unv?`<div class="note warn">${ic('info',20)}<span>Ce profil n'est pas vérifié. Soyez prudent : ne partagez jamais d'argent ni d'informations bancaires.</span></div>`:''}
+   <p>${esc(p.bio)}</p>
+   <div class="card stack" style="gap:14px"><div><div class="eyebrow">Compatibilité</div><h3 style="font-size:21px;margin-top:2px">${pctTxt(c.score)} compatible</h3><p class="small muted" style="margin-top:2px">${tier(c.score)}. Ce score compare vos réponses, il ne prédit pas la réussite d'un couple.</p></div>
+    ${c.flags.length?`<div class="note bad">${ic('info',20)}<span>${c.flags.map(f=>esc(f.text)).join('<br>')}<br><span class="xs">Votre score est limité à cause de ce que vous avez marqué comme non négociable.</span></span></div>`:''}
+    <div class="bars">${c.dims.map(d=>`<div class="bar"><div class="bh"><span>${d.label}</span><span>${Math.round(d.score*100)}${NB}%</span></div><div class="bt"><i class="${barCls(d.score)}" style="width:${Math.round(d.score*100)}%"></i></div>${d.pos.length||d.gap.length?`<p>${[...d.pos,...d.gap].map(esc).join(' · ')}</p>`:''}</div>`).join('')}</div></div>
+   ${c.reasons.length?`<div class="card stack" style="gap:10px"><b style="font-family:var(--f-display)">Pourquoi vous êtes compatibles</b><ul class="why">${c.reasons.slice(0,5).map(r=>`<li>${ic('check',17)}<span>${esc(r.text)}</span></li>`).join('')}</ul></div>`:''}
+   ${c.gaps.length?`<div class="card stack" style="gap:10px"><b style="font-family:var(--f-display)">À discuter ensemble</b><ul class="why gap">${c.gaps.slice(0,4).map(r=>`<li>${ic('info',17)}<span>${esc(r.text)}</span></li>`).join('')}</ul><p class="xs muted">Une différence n'est pas un obstacle : c'est un sujet de conversation.</p></div>`:''}
+   <div class="card"><b style="font-family:var(--f-display)">Points communs</b><div class="chips" style="margin-top:10px">${[...c.shared.langs.map(l=>['globe',l]),...c.shared.interests.map(l=>['star',l]),...c.shared.values.map(l=>['heart',vLabel(l)])].map(x=>`<span class="chip good">${ic(x[0],13)} ${esc(x[1])}</span>`).join('')||'<span class="muted small">Peu de points communs déclarés pour le moment.</span>'}</div></div>
+   <div class="card"><b style="font-family:var(--f-display)">Réponses clés</b><div style="overflow-x:auto"><table class="cmp"><tr><th></th><th>Vous</th><th>${esc(p.name)}</th></tr>${keyQ.map(q=>`<tr><td>${Qn(q).cat}</td><td>${esc(optShort(q,u.answers[q]))}</td><td>${esc(optShort(q,p.answers[q]))}</td></tr>`).join('')}</table></div></div>
+   <div class="card stack" style="gap:10px"><b style="font-family:var(--f-display)">Pour briser la glace</b><div class="chips">${STARTERS.slice(0,3).map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div></div>
+  </div></div>
+  <div class="sticky">${matched?`<button class="btn" data-act="open" data-name="chat" data-id="${p.id}">${ic('chat',20)} Écrire à ${esc(p.name)}</button>`:liked?`<button class="btn ghost" disabled>${ic('clock',18)} Intérêt envoyé, en attente</button>`:`<button class="btn ghost" style="flex:.5" data-act="pass" data-id="${p.id}" data-back="1" aria-label="Passer">${ic('x',22)}</button><button class="btn heart" data-act="like" data-id="${p.id}">${ic('heart',20)} Manifester mon intérêt</button>`}</div></div>`;
+}
+
+/* --- Conversation --- */
+function msgHtml(m,p){
+  if(m.from==='sys')return `<div class="b sys">${esc(m.text)}</div>`;
+  const scam=m.flag==='scam';
+  return `<div class="b ${m.from} ${scam?'scam':''}">${esc(m.text)}<time>${fmtT(m.t)}</time>${scam?`<div class="scamtag">${ic('shield',16)} Message suspect : demande d'argent. <button class="btn sm danger" data-act="sheet" data-name="report" data-id="${p.id}">Signaler</button></div>`:''}</div>`;
+}
+function msgsInner(id){
+  const p=prof(id),c=state.convos[id]||{msgs:[],contact:'none'};
+  let h=`<div class="b sys">${ic('shield',14,'style="display:inline;vertical-align:-2px"')} Pour votre sécurité : ne partagez jamais d'argent. Première rencontre dans un lieu public.</div>`;
+  h+=c.msgs.map(m=>msgHtml(m,p)).join('');
+  if(ui.typing===id)h+=`<div class="typing"><i></i><i></i><i></i></div>`;
+  return h;
+}
+function vChat(id){
+  const p=prof(id),c=state.convos[id]||{msgs:[],contact:'none'};
+  const contact=c.contact==='shared'?`<div class="note good" style="margin:8px 12px 0">${ic('check',18)}<span>Coordonnées échangées (simulé) : ${esc(p.name)} · 613${NB}555${NB}0142</span></div>`:'';
+  return `<div class="page"><header class="top" style="border-bottom:1px solid var(--line);background:var(--surface)"><button class="iconbtn" data-act="back" aria-label="Retour">${ic('back',21)}</button><button class="row grow" style="gap:10px;text-align:left" data-act="open" data-name="profile" data-id="${p.id}"><span class="avs">${avatar(p.avatar)}</span><span><b style="font-family:var(--f-display);font-size:17px;display:block">${esc(p.name)}</b><span class="xs muted">${pctTxt(C(p).score)} compatible · ${p.verified?'vérifié':'non vérifié'}</span></span></button><button class="iconbtn" data-act="sheet" data-name="menu" data-id="${p.id}" data-chat="1" aria-label="Plus d'options">${ic('more',21)}</button></header>
+  ${contact}<div class="msgs" id="msgs">${msgsInner(id)}</div>
+  <div class="composer">
+   <div class="row wrap" style="gap:6px"><button class="chip" style="font-size:12px;padding:5px 11px" data-act="starters">${ic('sparkle',13)} Idées de questions</button>${c.contact==='none'?`<button class="chip" style="font-size:12px;padding:5px 11px" data-act="share-contact" data-id="${p.id}">${ic('lock',13)} Échanger les coordonnées</button>`:c.contact==='requested'?'<span class="chip tag">Demande envoyée…</span>':''}<button class="chip" style="font-size:12px;padding:5px 11px" data-act="meet" data-id="${p.id}">${ic('pin',13)} Proposer un café</button></div>
+   ${ui.starters?`<div class="starters">${STARTERS.map(s=>`<button class="chip" data-act="starter" data-text="${esc(s)}">${esc(s)}</button>`).join('')}</div>`:''}
+   <div class="cinput"><input id="chatIn" class="in" placeholder="Écrire à ${esc(p.name)}…" autocomplete="off" aria-label="Message"><button class="send" data-act="send" aria-label="Envoyer">${ic('send',20)}</button></div></div></div>`;
+}
+
+/* --- Paramètres, sécurité, ressources --- */
+function vSettings(){
+  const s=state.settings,u=state.user;
+  const sw=(path,t,sub,on)=>`<button class="sw" data-act="flip" data-path="${path}"><span class="t"><b>${t}</b><span>${sub}</span></span><span class="tg ${on?'on':''}"></span></button>`;
+  return `<div class="page">${backTop('Paramètres')}<div class="scroll" id="sc"><div class="stack" style="gap:16px">
+   <div class="card"><div class="eyebrow">Apparence</div><div class="seg" style="margin-top:10px">${[['auto','Auto'],['light','Clair'],['dark','Sombre']].map(x=>`<button class="${s.theme===x[0]?'on':''}" data-act="set" data-path="state.settings.theme" data-val="${x[0]}">${x[1]}</button>`).join('')}</div></div>
+   <div class="card"><div class="eyebrow">Visibilité</div>${sw('state.user.privacy.showOrigin','Afficher mon pays d\'origine','Visible sur mon profil',u.privacy.showOrigin)}${sw('state.user.privacy.showDistance','Afficher la distance','Distance approximative en km',u.privacy.showDistance)}${sw('state.user.privacy.showAnswers','Montrer mes réponses clés','Seulement aux profils comparés',u.privacy.showAnswers)}${sw('state.user.privacy.paused','Mettre mon profil en pause','Vous n\'apparaissez plus dans les sélections',u.privacy.paused)}</div>
+   <div class="card"><div class="eyebrow">Notifications simulées</div>${sw('state.settings.notif.messages','Messages','Nouveaux messages',s.notif.messages)}${sw('state.settings.notif.matches','Matchs et intérêts','Choix mutuels',s.notif.matches)}${sw('state.settings.notif.events','Événements','Rappels TABLE DES CULTURES',s.notif.events)}</div>
+   <div class="card" style="padding:4px 16px"><button class="lrow" data-act="open" data-name="safety"><span style="color:var(--primary)">${ic('shield',22)}</span><span class="grow">Centre de sécurité<span class="s">Charte, conseils, personnes bloquées (${state.blocked.length})</span></span>${ic('chev',18)}</button><button class="lrow" data-act="open" data-name="resources"><span style="color:var(--primary)">${ic('book',22)}</span><span class="grow">Accompagnement<span class="s">Ressources facultatives</span></span>${ic('chev',18)}</button></div>
+   <div class="card stack" style="gap:10px"><div class="eyebrow">Compte et données</div><button class="btn ghost block" data-act="reset-demo">${ic('sparkle',18)} Recommencer la démo</button><button class="btn danger block" data-act="sheet" data-name="delete">${ic('trash',18)} Supprimer mon compte</button></div>
+   <p class="xs muted" style="text-align:center">ANCRAGE · prototype v1 · données fictives et locales</p>
+  </div></div></div>`;
+}
+function vSafety(){
+  const bl=state.blocked.map(prof);
+  return `<div class="page">${backTop('Centre de sécurité')}<div class="scroll" id="sc"><div class="stack" style="gap:16px">
+   <div class="note">${ic('shield',20)}<span>Aucune vérification ne peut garantir les intentions d'une personne. Ces outils servent à vous protéger, restez attentif.</span></div>
+   <div class="card stack" style="gap:8px"><b style="font-family:var(--f-display);font-size:17px">Charte de conduite</b>${['Honnêteté sur ses intentions','Respect des limites et du « non »','Aucune demande d\'argent','Confidentialité des échanges','Aucune discrimination'].map(t=>`<div class="row" style="gap:8px"><span style="color:var(--good)">${ic('check',18)}</span><span class="small">${t}</span></div>`).join('')}</div>
+   <div class="card stack" style="gap:8px"><b style="font-family:var(--f-display);font-size:17px">Bloquer ou signaler</b><p class="small muted">Depuis un profil ou une conversation, ouvrez le menu (trois points). Un signalement est examiné par l'équipe de modération.</p></div>
+   <div class="card stack" style="gap:8px"><b style="font-family:var(--f-display);font-size:17px">Personnes bloquées (${bl.length})</b>${bl.length?bl.map(p=>`<div class="row" style="gap:12px"><span class="avs">${avatar(p.avatar)}</span><b class="grow">${esc(p.name)}</b><button class="btn sm ghost" data-act="unblock" data-id="${p.id}">Débloquer</button></div>`).join(''):'<p class="small muted">Vous n\'avez bloqué personne.</p>'}</div>
+  </div></div></div>`;
+}
+function vResources(){
+  return `<div class="page">${backTop('Accompagnement')}<div class="scroll" id="sc"><div class="stack" style="gap:14px"><p class="muted small">Ressources facultatives pour aborder les rencontres avec confiance.</p>${RESOURCES.map(r=>`<div class="card stack" style="gap:10px"><b style="font-family:var(--f-display);font-size:17px">${esc(r.t)}</b><ul class="why">${r.tips.map(t=>`<li>${ic('check',17)}<span>${esc(t)}</span></li>`).join('')}</ul></div>`).join('')}</div></div></div>`;
+}
+
+/* --- Feuilles (modales) --- */
+function sheetWrap(title,body,center){
+  return `<div class="veil ${center?'c':''}" data-act="close-sheet" data-veil="1"><div class="sheet ${center?'center':''}" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="sh"><h3>${esc(title)}</h3><button class="iconbtn" data-act="close-sheet" aria-label="Fermer">${ic('x',20)}</button></div><div class="sb">${body}</div></div></div>`;
+}
+function sheetHtml(){
+  const s=ui.sheet;if(!s)return '';
+  if(s.name==='notifs'){
+    const icn={match:'heart',message:'chat',event:'calendar',safety:'shield',system:'sparkle'};
+    return sheetWrap('Notifications',state.notifs.length?`<div class="stack" style="gap:8px">${state.notifs.map(n=>`<button class="nitem ${n.read?'':'unread'}" data-act="notif" data-nid="${n.id}"><span class="ni">${ic(icn[n.type]||'bell',20)}</span><span class="grow"><span style="display:block;font-size:14px">${esc(n.text)}</span><span class="xs muted">${fmtT(n.t)}</span></span></button>`).join('')}</div><button class="btn ghost sm" data-act="read-all">Tout marquer comme lu</button>`:'<p class="muted">Aucune notification.</p>');
+  }
+  if(s.name==='filters'){
+    const f=ui.draft;
+    const sel=(k,label,opts)=>`<label class="f">${label}<select class="in" data-model="draft.${k}">${opts.map(o=>`<option value="${o[0]}" ${String(f[k])===String(o[0])?'selected':''}>${o[1]}</option>`).join('')}</select></label>`;
+    const rg=(k,label,min,max,step,unit)=>`<div class="f"><div class="row" style="justify-content:space-between"><span>${label}</span><b id="o_${k}">${f[k]}${unit}</b></div><input type="range" min="${min}" max="${max}" step="${step}" data-model="draft.${k}" data-out="o_${k}" data-unit="${unit}" value="${f[k]}"></div>`;
+    return sheetWrap('Filtres',`${rg('ageMin','Âge minimum',18,70,1,' ans')}${rg('ageMax','Âge maximum',18,70,1,' ans')}${rg('km','Distance maximale',25,1000,25,' km')}${rg('minScore','Compatibilité minimale',0,90,5,' %')}
+     ${sel('intent','Objectif relationnel',[['all','Tous'],...Qn('q1').opts.map(o=>[o.v,o.s])])}
+     ${sel('kids','Enfants',[['all','Peu importe'],...Qn('q3').opts.map(o=>[o.v,o.s])])}
+     ${sel('canada','Projet au Canada',[['all','Peu importe'],...Qn('q5').opts.map(o=>[o.v,o.s])])}
+     ${sel('lang','Langue parlée',[['all','Toutes'],...LANGS.map(l=>[l,l])])}
+     <button class="sw" data-act="flip" data-path="draft.verified"><span class="t"><b>Profils vérifiés seulement</b></span><span class="tg ${f.verified?'on':''}"></span></button>
+     <div class="row"><button class="btn ghost" style="flex:1" data-act="filters-reset">Réinitialiser</button><button class="btn" style="flex:2" data-act="filters-apply">Appliquer</button></div>`);
+  }
+  if(s.name==='menu'){
+    const p=prof(s.id);
+    return sheetWrap(p.name,`<div class="mlist">${s.chat?`<button class="mi" data-act="open" data-name="profile" data-id="${p.id}">${ic('user',22)} Voir le profil</button>`:''}<button class="mi" data-act="sheet" data-name="report" data-id="${p.id}">${ic('flag',22)} Signaler</button><button class="mi bad" data-act="sheet" data-name="block" data-id="${p.id}">${ic('ban',22)} Bloquer</button></div>`);
+  }
+  if(s.name==='report'){
+    const p=prof(s.id),d=ui.draft||{reason:'',block:true};
+    return sheetWrap('Signaler '+p.name,`<p class="small muted">Dites-nous ce qui s'est passé. Votre signalement est confidentiel (simulation).</p><div class="stack" style="gap:8px">${REPORT_REASONS.map(r=>`<button class="opt ${d.reason===r?'on':''}" data-act="set" data-path="draft.reason" data-val="${esc(r)}"><span class="rd">${d.reason===r?ic('check',14):''}</span><span>${esc(r)}</span></button>`).join('')}</div><button class="sw" data-act="flip" data-path="draft.block"><span class="t"><b>Bloquer aussi cette personne</b></span><span class="tg ${d.block?'on':''}"></span></button><button class="btn heart block" data-act="send-report" data-id="${p.id}" ${d.reason?'':'disabled'}>Envoyer le signalement</button>`);
+  }
+  if(s.name==='block'){
+    const p=prof(s.id);
+    return sheetWrap('Bloquer '+p.name+' ?',`<p class="small">${esc(p.name)} ne pourra plus vous voir ni vous écrire, et la conversation sera masquée. Vous pourrez la débloquer dans le Centre de sécurité.</p><div class="row"><button class="btn ghost" style="flex:1" data-act="close-sheet">Annuler</button><button class="btn danger" style="flex:1" data-act="do-block" data-id="${p.id}">Bloquer</button></div>`,true);
+  }
+  if(s.name==='match'){
+    const p=prof(s.id),c=C(p);
+    return sheetWrap('Choix mutuel',`<div class="matchfx"><div class="avs">${avatar(state.user.avatar)}</div><div class="avs">${avatar(p.avatar)}</div></div><div style="text-align:center" class="stack"><h3 style="font-size:23px">Vous et ${esc(p.name)} vous êtes choisis</h3><p class="muted">${pctTxt(c.score)} compatible. ${esc((c.reasons[0]||{text:'Une belle conversation peut commencer.'}).text)}.</p></div><button class="btn block" data-act="chat-from-match" data-id="${p.id}">${ic('chat',20)} Envoyer un message</button><button class="btn ghost block" data-act="close-sheet">Continuer</button>`,true);
+  }
+  if(s.name==='after'){
+    const e=EVENTS.find(x=>x.id===s.id),d=ui.draft||{picks:[]};
+    const parts=PROFILES.filter(p=>!state.blocked.includes(p.id)&&!isMatch(p.id)&&(state.user.prefs.seek==='all'||p.gender===state.user.prefs.seek)).slice(0,5);
+    return sheetWrap('Après « '+e.title+' »',`<p class="small muted">Démo : voici des participants fictifs. Indiquez en toute confidentialité avec qui vous souhaitez poursuivre. Une mise en contact n'a lieu qu'avec l'accord des deux parties.</p><div class="stack" style="gap:8px">${parts.map(p=>`<button class="opt ${d.picks.includes(p.id)?'on':''}" data-act="toggle" data-path="draft.picks" data-val="${p.id}"><span class="avs" style="width:38px;height:38px">${avatar(p.avatar)}</span><span class="grow">${esc(p.name)}, ${p.age}</span><span class="rd">${d.picks.includes(p.id)?ic('check',14):''}</span></button>`).join('')}</div><button class="btn block" data-act="send-after" ${d.picks.length?'':'disabled'}>Envoyer mes choix</button>`);
+  }
+  if(s.name==='welcome'){
+    return sheetWrap('Bienvenue dans le test',`<p>Vous testez un <b>prototype</b> d'ANCRAGE. Les profils, les messages et les vérifications sont fictifs, et rien n'est envoyé.</p>
+     <div class="stack" style="gap:10px">${[['clock','Comptez 5 à 10 minutes.'],['sparkle','Suivez la carte « Parcours de test » en haut de Découvrir.'],['chat','À la fin, donnez votre avis (onglet Profil) : c\'est ce qui nous aide le plus.']].map(x=>`<div class="row" style="gap:12px;align-items:flex-start"><span style="color:var(--primary)">${ic(x[0],22)}</span><span>${x[1]}</span></div>`).join('')}</div>
+     <button class="btn block" data-act="close-sheet">C'est parti</button>`,true);
+  }
+  if(s.name==='event'){
+    const e=EVENTS.find(x=>x.id===s.id),on=state.events.includes(e.id),left=Math.max(1,3-(on?1:0));
+    return sheetWrap(e.title,`<div class="row wrap small" style="gap:14px"><span class="row" style="gap:5px">${ic('calendar',16)} ${e.when}</span><span class="row" style="gap:5px">${e.kind==='online'?ic('video',16):ic('pin',16)} ${e.kind==='online'?'En ligne':e.city}</span></div>
+     <p class="small">${esc(e.desc)}</p>
+     <div class="note">${ic('users',20)}<span>${e.seats-left} inscrits sur ${e.seats}. Il reste ${left} place${left>1?'s':''}. ${esc(e.host)}.</span></div>
+     <div><div class="eyebrow" style="margin-bottom:8px">Programme</div><ul class="tl">${e.prog.map(p=>`<li><b>${p[0]}</b><span>${esc(p[1])}</span></li>`).join('')}</ul></div>
+     <div><div class="eyebrow" style="margin-bottom:8px">Votre sécurité</div><ul class="why">${['Groupe restreint et animateur formé','Charte de conduite signée à l\'arrivée','Intérêts exprimés en toute confidentialité après l\'événement','Signalement possible sur place et dans l\'application'].map(t=>`<li>${ic('shield',17)}<span>${t}</span></li>`).join('')}</ul></div>
+     <div class="row"><button class="btn ${on?'soft':''}" style="flex:2" data-act="reg" data-id="${e.id}">${on?ic('check',18)+' Inscrit(e) · annuler':'Je m\'inscris'}</button><button class="btn ghost" style="flex:1" data-act="add-cal">${ic('calendar',18)}</button></div>`);
+  }
+  if(s.name==='done'){
+    return sheetWrap('Parcours terminé, bravo !',`<p>Merci d'avoir testé ANCRAGE. Vous pouvez continuer à explorer l'application librement.</p><p><b>Votre avis est précieux</b> : il nous aide à décider ce qu'il faut garder, changer ou ajouter. Le formulaire prend environ 3 minutes et ne demande aucune information personnelle.</p>${fbLink('btn block',ic('chat',20)+' Donner mon avis')}<button class="btn ghost block" data-act="close-sheet">Continuer à explorer</button>`,true);
+  }
+  if(s.name==='delete'){
+    return sheetWrap('Supprimer mon compte ?',`<p class="small">Votre profil, vos réponses et vos conversations seront effacés de ce navigateur. Cette action est définitive.</p><div class="row"><button class="btn ghost" style="flex:1" data-act="close-sheet">Annuler</button><button class="btn danger" style="flex:1" data-act="do-delete">Supprimer</button></div>`,true);
+  }
+  return '';
+}
+
+/* --- Avis des testeurs ---
+   Le bouton « Donner mon avis » ouvre un formulaire Google Forms dans un nouvel onglet.
+   ► Quand votre formulaire est prêt, collez son adresse entre les guillemets ci-dessous. */
+const FEEDBACK_URL='';   /* ← COLLEZ ICI le lien du formulaire (https://docs.google.com/forms/d/e/…/viewform) */
+/* Facultatif : pour pré-remplir « étapes faites » et « minutes » dans le formulaire,
+   collez le code de chaque question (ex. 'entry.1234567890'). Laissez vide sinon. */
+const FEEDBACK_FIELDS={steps:'',minutes:''};
+function feedbackHref(){
+  if(!FEEDBACK_URL)return '';
+  const q=[];
+  if(FEEDBACK_FIELDS.steps)q.push(FEEDBACK_FIELDS.steps+'='+encodeURIComponent(jDone()+' sur '+JOURNEY.length));
+  if(FEEDBACK_FIELDS.minutes&&state.journey&&state.journey.t0)q.push(FEEDBACK_FIELDS.minutes+'='+Math.max(1,Math.round((Date.now()-state.journey.t0)/60000)));
+  return q.length?FEEDBACK_URL+(FEEDBACK_URL.indexOf('?')>=0?'&':'?')+q.join('&'):FEEDBACK_URL;
+}
+function fbLink(cls,inner,style){
+  const h=feedbackHref(),st=style?` style="${style}"`:'';
+  return h?`<a class="${cls}" href="${esc(h)}" target="_blank" rel="noopener noreferrer" data-act="fb-opened"${st}>${inner}</a>`
+          :`<button class="${cls}" data-act="fb-missing"${st}>${inner}</button>`;
+}
+
+/* --- Routeur --- */
+function topOverlay(){return ui.stack[ui.stack.length-1]}
+function currentHtml(){
+  if(ui.screen==='home')return vHome();
+  if(ui.screen==='signup')return vSignup();
+  if(ui.screen==='setup')return vSetup(false);
+  if(ui.screen==='passport')return vPassport(false);
+  if(ui.screen==='prefs')return vPrefs(false);
+  if(ui.screen==='consent')return vConsent();
+  const o=topOverlay();
+  if(o){
+    const m={profile:()=>vProfile(o.id),chat:()=>vChat(o.id),settings:vSettings,safety:vSafety,resources:vResources,'edit-profile':()=>vSetup(true),'edit-passport':()=>vPassport(true),'edit-prefs':()=>vPrefs(true)}[o.name];
+    return m();
+  }
+  const body={discover:vDiscover,matches:vMatches,messages:vMessages,events:vEvents,me:vMe}[ui.tab]();
+  return `<div class="app"><div class="protobar">Prototype de test · profils et messages fictifs</div>${body}${nav()}</div>`;
+}
+function curKey(){const o=topOverlay();return [ui.screen,ui.tab,o?o.name+(o.id||''):'',ui.screen==='passport'||(o&&o.name==='edit-passport')?ui.qi:'',ui.seg.discover,ui.seg.matches].join('|')}
+function render(){
+  const sc=$('#sc');if(sc&&lastKey)scrollMem[lastKey]=sc.scrollTop;
+  const key=curKey();
+  $('#view').innerHTML=currentHtml()+sheetHtml();
+  const sc2=$('#sc');
+  if(sc2)sc2.scrollTop=scrollMem[key]||0;
+  const ms=$('#msgs');if(ms)ms.scrollTop=ms.scrollHeight;
+  lastKey=key;
+  if(state.user)Storage.save(state);
+}
+const chatOpen=id=>{const o=topOverlay();return ui.screen==='app'&&o&&o.name==='chat'&&o.id===id};
+function refreshMsgs(id){const m=$('#msgs');if(m){m.innerHTML=msgsInner(id);m.scrollTop=m.scrollHeight}}
+
+/* ---------- 7. ACTIONS ---------- */
+function setPath(path,val){
+  const parts=path.split('.');let o=parts[0]==='draft'?ui:parts[0]==='state'?{state}:null;
+  let cur=parts[0]==='draft'?ui:null;
+  if(parts[0]==='state'){cur=state;parts.shift()}
+  for(let i=0;i<parts.length-1;i++){cur=cur[parts[i]]}
+  cur[parts[parts.length-1]]=val;
+}
+function getPath(path){
+  const parts=path.split('.');let cur=parts[0]==='state'?state:ui;if(parts[0]==='state')parts.shift();
+  for(const k of parts){cur=cur[k]}return cur;
+}
+function makeMatch(id,async){
+  if(isMatch(id))return;
+  const p=prof(id);mark('match');
+  state.matches.unshift({id,t:Date.now()});
+  state.convos[id]=state.convos[id]||{msgs:[],unread:0,contact:'none'};
+  addNotif('match','Choix mutuel avec '+p.name+'. Une conversation est ouverte.',id);
+  if(async){
+    if(state.settings.notif.matches)toast('Choix mutuel avec '+p.name+' !');
+    if(ui.screen==='app'&&!ui.sheet&&!chatOpen(id))render();
+  }
+  if(Math.random()<.75||p.opener)setTimeout(()=>incoming(id,p.opener||('Bonjour '+state.user.name+' ! Ravi'+(p.gender==='f'?'e':'')+' de cette mise en relation.')),4500);
+}
+function incoming(id,text){
+  if(state.blocked.includes(id)||!state.convos[id])return;
+  const c=state.convos[id],m={id:uid(),from:'them',text,t:Date.now()};
+  if(SCAM_RE.test(norm(text)))m.flag='scam';
+  c.msgs.push(m);
+  if(chatOpen(id)){refreshMsgs(id);Storage.save(state)}
+  else{
+    c.unread=(c.unread||0)+1;
+    addNotif('message',prof(id).name+' vous a écrit.',id);
+    if(state.settings.notif.messages)toast(prof(id).name+' : '+text.slice(0,60)+(text.length>60?'…':''));
+    if(ui.screen==='app'&&!ui.sheet)render();else Storage.save(state);
+  }
+}
+function like(id,fromBack){
+  const p=prof(id);mark('like');
+  if(!state.liked.includes(id))state.liked.push(id);
+  state.weekly=state.weekly.filter(x=>x!==id);
+  if(p.likesYou){
+    makeMatch(id,false);
+    ui.sheet={name:'match',id};
+    if(ui.stack.length&&topOverlay().name==='profile')ui.stack.pop();
+  }else{
+    toast('Intérêt envoyé à '+p.name+'. Réponse en attente.');
+    if(p.responds)setTimeout(()=>{if(!state.blocked.includes(id)&&!isMatch(id)){makeMatch(id,true)}},3500+Math.random()*1800);
+    if(ui.stack.length&&topOverlay().name==='profile')ui.stack.pop();
+  }
+  render();
+}
+function pass(id){
+  if(!state.passed.includes(id))state.passed.push(id);
+  state.weekly=state.weekly.filter(x=>x!==id);
+  if(ui.stack.length&&topOverlay().name==='profile')ui.stack.pop();
+  render();
+}
+const SCAM_RE=/virement|argent|western union|carte[- ]cadeau|bitcoin|crypto|paypal|interac|\d+\s?\$|\$\s?\d+|banque|prete[- ]?moi/;
+function botReply(p,text,n){
+  const t=norm(text),a=p.answers,e=p.gender==='f'?'e':'';
+  if(p.scam&&n>3)return "C'est vraiment urgent, tu peux le faire aujourd'hui ? Je ne sais pas à qui d'autre demander.";
+  if(p.scam&&n===3)return "Petit souci : mon contrat est bloqué au large et je n'ai plus accès à mon compte. Peux-tu m'envoyer 300 $ par virement ? Je te rembourse dès mon retour, promis.";
+  if(/bonjour|salut|coucou|hello|allo|bonsoir/.test(t)&&n<=1)return `Bonjour ${state.user.name} ! Ravi${e} qu'on se soit trouvés. Comment se passe ta semaine ?`;
+  if(/enfant/.test(t))return {oui:"Oui, fonder une famille est important pour moi. J'aimerais en parler tranquillement avec toi. Et de ton côté ?",ouvert:"Je suis ouvert"+e+" à la question, ça dépendra surtout de la personne avec qui je construis. Tu y penses comment ?",non:"Honnêtement, je n'en souhaite pas, et je préfère être clair"+e+" dès le début. Est-ce que ça change quelque chose pour toi ?"}[a.q3];
+  if(/famille/.test(t))return {centrale:"Ma famille est très présente, on s'appelle presque tous les jours. J'aimerais que mon couple s'intègre à ça.",equilibree:"La famille compte beaucoup, mais j'aime garder mon espace. Un bon équilibre, je dirais.",autonome:"Je suis assez indépendant"+e+". J'aime ma famille, mais chacun sa vie !"}[a.q4];
+  if(/canada|installer|rester|retour/.test(t))return {durable:"Le Canada, c'est chez moi maintenant. J'y construis ma vie sur le long terme.",ouvert:"Je me sens bien ici, mais je reste ouvert"+e+" aux opportunités. Et toi, tu te vois où dans cinq ans ?",retour:"Je garde en tête un retour possible un jour. Je préfère te le dire dès maintenant."}[a.q5];
+  if(/tradition|culture|fete|coutume/.test(t))return {centrales:"Les traditions sont au cœur de ma vie : les fêtes, la cuisine, la langue. J'aimerais les transmettre.",presentes:"Elles comptent, mais j'aime les adapter. J'adore aussi découvrir celles des autres.",souples:"Je suis plutôt souple : j'aime inventer nos propres rituels à deux."}[a.q11];
+  if(/travail|metier|boulot|job|profession|objectif/.test(t))return `Je suis ${p.job.toLowerCase()}. J'aime ce que je fais, mais je veux garder du temps pour construire quelque chose de vrai.`;
+  if(/cuisine|manger|plat|recette|resto/.test(t))return p.interests.includes('Cuisine')?"La cuisine, c'est ma façon de rester connecté"+e+" à mes racines. Tu me ferais goûter un plat de chez toi ?":"Pas un grand chef, mais j'adore découvrir de nouveaux plats. Et toi, tu cuisines ?";
+  if(/relation|serieu/.test(t))return `Pour moi, une relation sérieuse, c'est surtout « ${optShort('q1',a.q1).toLowerCase()} ». Et pour toi ?`;
+  if(/voyage/.test(t))return "J'aime voyager quand je peux ! Un endroit que tu rêves de voir ?";
+  if(/cafe|rencontr|voir|sortir|dispo|weekend|samedi|dimanche/.test(t))return "Avec plaisir ! Je préfère un lieu public, un café en centre-ville par exemple. Quel jour te conviendrait ?";
+  if(/merci/.test(t))return "Avec plaisir !";
+  const g=["Intéressant ! Dis-m'en un peu plus.","J'aime bien notre échange. Qu'est-ce que tu fais pour te détendre après une longue semaine ?","Tu as un plat ou une tradition de chez toi que tu aimerais me faire découvrir ?","Parlons de nos week-ends idéaux : plutôt maison ou sorties ?","Et qu'est-ce qui te rend le plus fier"+(state.user.gender==='f'?'e':'')+" depuis ton arrivée au Canada ?"];
+  return g[n%g.length];
+}
+function sendMsg(){
+  const o=topOverlay();if(!o||o.name!=='chat')return;
+  const inp=$('#chatIn'),text=(inp.value||'').trim();if(!text)return;
+  const id=o.id,p=prof(id),c=state.convos[id];
+  c.msgs.push({id:uid(),from:'me',text,t:Date.now()});mark('chat');
+  if(SCAM_RE.test(norm(text)))c.msgs.push({id:uid(),from:'sys',text:"Rappel : ne partagez jamais d'argent ni d'informations bancaires avec quelqu'un que vous n'avez pas rencontré.",t:Date.now()});
+  inp.value='';ui.starters=false;
+  const n=c.msgs.filter(m=>m.from==='me').length;
+  ui.typing=id;refreshMsgs(id);
+  const starters=$('.starters');if(starters)starters.remove();
+  setTimeout(()=>{ui.typing=null;incoming(id,botReply(p,text,n));if(chatOpen(id))refreshMsgs(id)},1300+Math.random()*1400);
+  Storage.save(state);
+}
+function resetAll(msg){
+  Storage.clear();state=freshState();ui=newUi('home');
+  applyTheme();render();if(msg)toast(msg);
+}
+const A={
+ go(el){ui.screen=el.dataset.screen;if(ui.screen==='signup')ui.draft={name:'Sam',age:'28',gender:'f',city:'Ottawa',job:'',bio:'',origin:'',arrivee:'',langs:['Français'],interests:[],avatar:clone(AV_CHOICES[0]),answers:{},critical:[],prefs:{seek:'m',ageMin:25,ageMax:40,maxKm:300,intents:['mariage','durable','decouverte'],needLang:true},consent:{}};render()},
+ demo(){startApp(makeDemoUser(),{seed:true})},
+ 'ob-back'(){const order=['home','signup','setup','passport','prefs','consent'],i=order.indexOf(ui.screen);if(ui.screen==='passport'&&ui.qi>0){ui.qi--}else ui.screen=order[Math.max(0,i-1)];render()},
+ 'signup-next'(){const d=ui.draft,age=+d.age;
+   if(!d.name.trim())return toast('Indiquez votre prénom.');
+   if(!age||age<18)return toast('ANCRAGE est réservé aux adultes (18 ans et plus).');
+   ui.draft.prefs.seek=ui.draft.gender==='f'?'m':'f';ui.screen='setup';render()},
+ 'setup-next'(){if(!ui.draft.langs.length)return toast('Choisissez au moins une langue.');ui.qi=0;ui.screen='passport';render()},
+ 'pick-av'(el){ui.draft.avatar=clone(AV_CHOICES[+el.dataset.i]);render()},
+ 'rm-photo'(){delete ui.draft.avatar.photo;ui.draft.avatar=clone(AV_CHOICES[0]);render()},
+ ans(el){ui.draft.answers[el.dataset.q]=el.dataset.v;render()},
+ 'fill-passport'(){const a=makeDemoUser();ui.draft.answers=a.answers;ui.draft.critical=a.critical.slice();ui.qi=QUESTIONS.length-1;render();toast('Réponses suggérées appliquées. Modifiez-les si vous le souhaitez.')},
+ 'mission-toggle'(){ui.missionOpen=!ui.missionOpen;render()},
+ 'add-cal'(){toast('Ajouté à votre calendrier (simulation).')},
+ 'fb-opened'(){state.fb.opened=true;Storage.save(state)},
+ 'fb-missing'(){toast('Le formulaire d\'avis n\'est pas encore connecté.')},
+ crit(el){const c=ui.draft.critical,q=el.dataset.q;const i=c.indexOf(q);if(i>=0)c.splice(i,1);else c.push(q);render()},
+ 'q-next'(){if(ui.qi<QUESTIONS.length-1){ui.qi++;render()}},
+ 'q-prev'(){if(ui.qi>0){ui.qi--;render()}},
+ 'passport-next'(){ui.screen='prefs';render()},
+ 'prefs-next'(){const p=ui.draft.prefs;if(p.ageMin>p.ageMax){const t=p.ageMin;p.ageMin=p.ageMax;p.ageMax=t}if(!p.intents.length)return toast('Choisissez au moins un objectif.');ui.screen='consent';render()},
+ finish(){
+   const d=ui.draft;
+   const u={id:'me',name:d.name.trim(),age:+d.age,gender:d.gender,city:d.city,origin:d.origin.trim(),arrivee:d.arrivee?+d.arrivee:null,job:d.job.trim(),bio:d.bio.trim(),langs:d.langs,interests:d.interests,avatar:d.avatar,answers:d.answers,critical:d.critical,prefs:d.prefs,verified:false,privacy:{showOrigin:true,showDistance:true,showAnswers:true,paused:false}};
+   startApp(u);
+ },
+ tab(el){ui.tab=el.dataset.tab;ui.stack=[];ui.sheet=null;render()},
+ seg(el){ui.seg[el.dataset.ns]=el.dataset.key;render()},
+ open(el){
+   const name=el.dataset.name,id=el.dataset.id;ui.sheet=null;
+   if(name==='profile')mark('profile');
+   if(name==='chat'){const c=state.convos[id];if(!c)return;c.unread=0;ui.starters=false;
+     const top=topOverlay();if(top&&top.name==='chat'&&top.id===id){}else ui.stack.push({name,id});}
+   else if(name==='profile'&&topOverlay()&&topOverlay().name==='profile'&&topOverlay().id===id){}
+   else{
+     if(name==='profile'&&topOverlay()&&topOverlay().name==='chat'){ui.stack.push({name,id})}
+     else ui.stack.push({name,id});
+     if(name==='edit-profile'){ui.draft=clone(state.user)}
+     if(name==='edit-passport'){ui.draft=clone(state.user);ui.qi=0}
+     if(name==='edit-prefs'){ui.draft=clone(state.user)}
+   }
+   render()},
+ back(){ui.sheet=null;ui.stack.pop();ui.draft=null;render()},
+ sheet(el){
+   const name=el.dataset.name,id=el.dataset.id;
+   if(name==='event')mark('events');
+   if(name==='filters')ui.draft=clone(state.filters);
+   else if(name==='report')ui.draft={reason:'',block:true};
+   else if(name==='after')ui.draft={picks:[]};
+   ui.sheet={name,id,chat:!!el.dataset.chat};render()},
+ 'close-sheet'(el,ev){if(el.dataset.veil&&ev.target!==el)return;ui.sheet=null;if(ui.screen==='app'&&!topOverlay()||true)ui.draft=(topOverlay()&&/^edit/.test(topOverlay().name))?ui.draft:null;render()},
+ set(el){setPath(el.dataset.path,el.dataset.val);if(el.dataset.path==='state.settings.theme')applyTheme();render()},
+ flip(el){setPath(el.dataset.path,!getPath(el.dataset.path));render()},
+ toggle(el){
+   const arr=getPath(el.dataset.path)||(setPath(el.dataset.path,[]),getPath(el.dataset.path)),v=el.dataset.val,max=+el.dataset.max||0,i=arr.indexOf(v);
+   if(i>=0)arr.splice(i,1);else{if(max&&arr.length>=max)return toast('Maximum '+max+' choix.');arr.push(v)}
+   render()},
+ like(el){like(el.dataset.id)},
+ pass(el){pass(el.dataset.id)},
+ 'next-week'(){refillWeekly(true);if(!state.weekly.length){state.passed=[];refillWeekly(true)}addNotif('match','Votre nouvelle sélection est prête.');toast('Nouvelle sélection de la semaine');render()},
+ 'reset-filters'(){state.filters=defFilters();render()},
+ 'filters-reset'(){ui.draft=defFilters();render()},
+ 'filters-apply'(){const f=ui.draft;if(f.ageMin>f.ageMax){const t=f.ageMin;f.ageMin=f.ageMax;f.ageMax=t}state.filters=clone(f);ui.sheet=null;ui.draft=null;ui.seg.discover='exp';render()},
+ 'chat-from-match'(el){ui.sheet=null;const id=el.dataset.id;state.convos[id].unread=0;ui.stack.push({name:'chat',id});render()},
+ send(){sendMsg()},
+ starters(){ui.starters=!ui.starters;const inp=$('#chatIn'),v=inp?inp.value:'';render();const i2=$('#chatIn');if(i2)i2.value=v},
+ starter(el){ui.starters=false;render();const i=$('#chatIn');i.value=el.dataset.text;i.focus()},
+ 'share-contact'(el){
+   const id=el.dataset.id,c=state.convos[id];c.contact='requested';
+   c.msgs.push({id:uid(),from:'sys',text:'Vous avez proposé d\'échanger vos coordonnées. Rien n\'est partagé sans l\'accord des deux personnes.',t:Date.now()});render();
+   setTimeout(()=>{if(!state.convos[id]||state.blocked.includes(id))return;const c2=state.convos[id];c2.contact='shared';c2.msgs.push({id:uid(),from:'sys',text:prof(id).name+' a accepté : coordonnées échangées (simulation).',t:Date.now()});if(chatOpen(id))render();else Storage.save(state)},3500)},
+ meet(el){const o=$('#chatIn');o.value="Et si on se retrouvait dans un café en centre-ville, dans un lieu public ?";o.focus()},
+ 'send-report'(el){
+   const d=ui.draft,id=el.dataset.id;state.reported.push({id,reason:d.reason,t:Date.now()});
+   if(d.block){if(!state.blocked.includes(id))state.blocked.push(id);ui.stack=ui.stack.filter(o=>o.id!==id)}
+   ui.sheet=null;ui.draft=null;render();toast('Merci. Notre équipe examinera ce signalement (simulation).')},
+ 'do-block'(el){const id=el.dataset.id;if(!state.blocked.includes(id))state.blocked.push(id);state.weekly=state.weekly.filter(x=>x!==id);ui.stack=ui.stack.filter(o=>o.id!==id);ui.sheet=null;render();toast(prof(id).name+' est bloqué(e).')},
+ unblock(el){state.blocked=state.blocked.filter(x=>x!==el.dataset.id);render();toast('Personne débloquée.')},
+ reg(el){mark('events');const id=el.dataset.id,i=state.events.indexOf(id);if(i>=0){state.events.splice(i,1);toast('Inscription annulée.')}else{state.events.push(id);addNotif('event','Inscription confirmée : '+EVENTS.find(e=>e.id===id).title);toast('Inscription confirmée !')}render()},
+ 'send-after'(){
+   const picks=ui.draft.picks;let n=0;
+   picks.forEach(id=>{const p=prof(id);if(!state.liked.includes(id))state.liked.push(id);if(p.responds&&!isMatch(id)){n++;setTimeout(()=>makeMatch(id,true),2500+n*1500)}});
+   ui.sheet=null;ui.draft=null;render();toast('Choix enregistrés de façon confidentielle. Contact seulement si l\'intérêt est réciproque.')},
+ notif(el){const n=state.notifs.find(x=>x.id===el.dataset.nid);n.read=true;ui.sheet=null;
+   if(n.id&&(n.type==='message')&&state.convos[n.id]){state.convos[n.id].unread=0;ui.stack.push({name:'chat',id:n.id})}
+   else if(n.type==='match'&&n.id&&state.convos[n.id])ui.stack.push({name:'chat',id:n.id});
+   else if(n.type==='match'){ui.tab='matches';ui.stack=[]}
+   render()},
+ 'read-all'(){state.notifs.forEach(n=>n.read=true);render()},
+ verify(){toast('Vérification en cours (simulation)…');setTimeout(()=>{state.user.verified=true;addNotif('safety','Votre identité est vérifiée. Un badge s\'affiche sur votre profil.');toast('Identité vérifiée !');render()},1800)},
+ 'save-profile'(){
+   const d=ui.draft;if(!d.langs.length)return toast('Choisissez au moins une langue.');
+   const before=scoreMap();
+   Object.assign(state.user,{avatar:d.avatar,job:d.job,bio:d.bio,origin:d.origin,arrivee:d.arrivee?+d.arrivee:null,city:d.city,langs:d.langs,interests:d.interests});
+   refillWeekly(true);ui.stack.pop();ui.draft=null;mark('me');render();toast(changeMsg(before)||'Profil mis à jour.')},
+ 'save-passport'(){const before=scoreMap();Object.assign(state.user,{answers:ui.draft.answers,critical:ui.draft.critical});refillWeekly(true);ui.stack.pop();ui.draft=null;mark('me');render();toast(changeMsg(before)||'Passeport mis à jour : vos compatibilités sont recalculées.')},
+ 'save-prefs'(){const p=ui.draft.prefs;if(p.ageMin>p.ageMax){const t=p.ageMin;p.ageMin=p.ageMax;p.ageMax=t}if(!p.intents.length)return toast('Choisissez au moins un objectif.');const before=scoreMap();state.user.prefs=p;refillWeekly(true);ui.stack.pop();ui.draft=null;mark('me');render();toast(changeMsg(before)||'Préférences enregistrées.')},
+ 'reset-demo'(){resetAll('Démo réinitialisée.')},
+ 'do-delete'(){resetAll('Compte supprimé (simulation).')}
+};
+function scoreMap(){const m={};PROFILES.filter(eligible).forEach(p=>m[p.id]=C(p).score);return m}
+function changeMsg(before){
+  const after=scoreMap();let best=null;
+  for(const id in after){if(before[id]==null)continue;const dd=Math.abs(after[id]-before[id]);if(dd>=2&&(!best||dd>best.d))best={id,d:dd,a:before[id],b:after[id]}}
+  return best?'Votre compatibilité avec '+prof(best.id).name+' passe de '+best.a+NB+'% à '+best.b+NB+'%.':null;
+}
+
+/* ---------- 8. DÉMARRAGE : écouteurs d'événements ---------- */
+document.addEventListener('click',ev=>{
+  const el=ev.target.closest('[data-act]');if(!el)return;
+  const f=A[el.dataset.act];if(!f)return;
+  if(el.dataset.back){ev.stopPropagation()}
+  f(el,ev);
+});
+document.addEventListener('input',ev=>{
+  const el=ev.target;if(!el.dataset||!el.dataset.model)return;
+  let v=el.value;if(el.type==='range'||el.type==='number')v=el.type==='range'?Number(v):v;
+  setPath(el.dataset.model,v);
+  if(el.dataset.out){const o=document.getElementById(el.dataset.out);if(o)o.textContent=v+(el.dataset.unit||'')}
+});
+document.addEventListener('change',ev=>{
+  const el=ev.target;
+  if(el.id==='photoIn'&&el.files&&el.files[0]){
+    const fr=new FileReader();
+    fr.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,360/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=im.width*s;cv.height=im.height*s;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);ui.draft.avatar={photo:cv.toDataURL('image/jpeg',.8)};render()};im.src=fr.result};
+    fr.readAsDataURL(el.files[0]);return;
+  }
+  if(el.dataset&&el.dataset.model&&el.tagName==='SELECT'){setPath(el.dataset.model,el.value);render()}
+});
+document.addEventListener('keydown',ev=>{
+  if(ev.key==='Enter'&&ev.target.id==='chatIn'){ev.preventDefault();sendMsg()}
+  if(ev.key==='Enter'&&ev.target.getAttribute&&ev.target.getAttribute('role')==='button')ev.target.click();
+  if(ev.key==='Escape'&&ui.sheet){ui.sheet=null;render()}
+});
+/* Mobile : la zone de l'app suit la hauteur réellement visible (clavier ouvert, barre d'adresse). */
+(function(){
+  const st=$('#stage');
+  function fit(){const vv=window.visualViewport;st.style.height=(vv?vv.height:window.innerHeight)+'px';if(window.scrollY)window.scrollTo(0,0)}
+  if(window.visualViewport){window.visualViewport.addEventListener('resize',fit);window.visualViewport.addEventListener('scroll',fit)}
+  window.addEventListener('resize',fit);window.addEventListener('orientationchange',fit);fit();
+})();
+applyTheme();
+render();
+</script>
+<noscript><p style="font-family:sans-serif;padding:24px">Ce prototype ANCRAGE a besoin de JavaScript. Ouvrez-le dans Safari, Chrome ou Firefox.</p></noscript>
+</body>
+</html>
